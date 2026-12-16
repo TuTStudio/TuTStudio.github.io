@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.10.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.11.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.6.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.7.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-16",
+      repo: "ExperienceHub",
+      version: "v1.11.0",
+      title: "新增实验与集群加速指南，防共享盘抢盘、冷启卡死与隐性串行。",
+      summary: "新增五层集群提速专题：万级碎文件单 tar 进内存盘与禁全盘 du、本地化运行环境防静默回退、消除二阶段 batch=1 与高频 CPU↔GPU 同步，以及四条科研提速等价验收红线。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.11.0"
+    },
     {
       date: "2026-12-16",
       repo: "AgentProfile",
