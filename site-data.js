@@ -16,9 +16,9 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.9.0", role: "经验大脑" },
-    { name: "Tuiqiao", version: "v1.5.0", role: "科研与写作" },
-    { name: "AgentProfile", version: "v2.6.0", role: "自动调度" },
+    { name: "ExperienceHub", version: "v1.10.0", role: "经验大脑" },
+    { name: "Tuiqiao", version: "v1.6.0", role: "科研与写作" },
+    { name: "AgentProfile", version: "v2.7.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
     { name: "PPTLab", version: "v1.0.0", role: "学术汇报" }
   ],
@@ -232,6 +232,30 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-16",
+      repo: "AgentProfile",
+      version: "v2.7.0",
+      title: "关键里程碑自动刷新项目驾驶舱，旧项目零打扰、全局规则零增重。",
+      summary: "4 个按需技能挂载可选驾驶舱触发：仅在实验结算、路线切换、论文过门控或交接时顺手更新本侧真源并刷新离线页，未启用项目跳过、日常杂活不触发。",
+      url: "https://github.com/TuTStudio/AgentProfile/releases/tag/v2.7.0"
+    },
+    {
+      date: "2026-12-16",
+      repo: "Tuiqiao",
+      version: "v1.6.0",
+      title: "离线项目驾驶舱编译器上线，一页看清双轨进度、主线方法与顶会三线表。",
+      summary: "新增只读 project_cockpit.py（含 68 项回归测试）：自动汇总双轨状态、研究/论文单写摘要与原始 JSON 实验指标，原子产出单文件浅色离线页与可选 Markdown 成绩简表。",
+      url: "https://github.com/TuTStudio/Tuiqiao/releases/tag/v1.6.0"
+    },
+    {
+      date: "2026-12-16",
+      repo: "ExperienceHub",
+      version: "v1.10.0",
+      title: "沉淀四句白话坐标反迷失协议，与双轨只读驾驶舱、网页三线表契约。",
+      summary: "跨天接手先给四句白话坐标 10 秒定标；明确离线驾驶舱单写分源、原始 JSON 摘要与本机/跨机状态分离原则，以及网页端自动排优排除退化行的防伪最优规则。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.10.0"
+    },
     {
       date: "2026-12-16",
       repo: "AgentProfile",
