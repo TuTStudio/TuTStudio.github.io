@@ -39,6 +39,7 @@
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
+    body.modal-open { overflow: hidden; }
 
     a { color: var(--blue); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -65,18 +66,8 @@
       justify-content: space-between;
       gap: 20px;
     }
-    .brand {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      color: var(--ink);
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 12.5px;
-    }
+    .brand { font-size: 16px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 12.5px; }
     .nav-links a { color: var(--ink-secondary); transition: color 0.15s ease; }
     .nav-links a:hover { color: var(--ink); text-decoration: none; }
     .nav-cta {
@@ -92,19 +83,11 @@
     }
     .nav-cta:hover { background: var(--blue-hover); }
 
-    /* Shared Band & Headers */
-    .container {
-      max-width: var(--max-w);
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+    /* Shared Layout */
+    .container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
     .band { padding: 88px 0; }
     .band-alt { background: var(--bg-alt); }
-    .section-header {
-      text-align: center;
-      max-width: 660px;
-      margin: 0 auto 44px;
-    }
+    .section-header { text-align: center; max-width: 680px; margin: 0 auto 42px; }
     .section-title {
       margin: 0;
       font-size: clamp(28px, 4vw, 44px);
@@ -125,16 +108,9 @@
     .hero {
       padding: 96px 0 72px;
       text-align: center;
-      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 113, 227, 0.06), transparent 70%),
-                  #ffffff;
+      background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(0, 113, 227, 0.06), transparent 70%), #ffffff;
     }
-    .hero-eyebrow {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      letter-spacing: 0.02em;
-      margin-bottom: 14px;
-    }
+    .hero-eyebrow { font-size: 14px; font-weight: 600; color: var(--ink-secondary); letter-spacing: 0.02em; margin-bottom: 14px; }
     .hero h1 {
       margin: 0 auto;
       font-size: clamp(36px, 5.6vw, 62px);
@@ -158,14 +134,7 @@
       line-height: 1.5;
       text-wrap: balance;
     }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      margin-bottom: 52px;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-bottom: 52px; }
     .btn-apple {
       display: inline-flex;
       align-items: center;
@@ -181,11 +150,7 @@
       transition: background 0.15s ease, transform 0.15s ease;
     }
     .btn-apple:hover { background: var(--blue-hover); transform: scale(1.015); text-decoration: none; }
-    .link-apple {
-      font-size: 16px;
-      font-weight: 500;
-      color: var(--blue);
-    }
+    .link-apple { font-size: 16px; font-weight: 500; color: var(--blue); }
     .version-bar {
       display: flex;
       flex-wrap: wrap;
@@ -209,115 +174,178 @@
     }
     .ver-link b { font-weight: 600; color: var(--ink); }
     .ver-link:hover, .ver-link:hover b { color: var(--blue); }
-    .ver-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
-      color: var(--ink-muted);
-    }
+    .ver-num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; color: var(--ink-muted); }
 
-    /* Act 2: Overview (1 Unified Base + 3 Independent Pillars) */
+    /* Act 2: Stripe-style Interactive SVG Overview */
     .overview-panel {
       background: #ffffff;
       border-radius: var(--radius-xl);
-      padding: 36px;
+      padding: 32px 32px 28px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 20px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.03);
     }
-    .overview-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      letter-spacing: 0.02em;
-    }
-    .pillar-nav-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .pillar-nav-tile {
+    .demo-bar {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .demo-pill {
+      border: 0;
       background: var(--bg-alt);
-      border-radius: var(--radius-lg);
-      padding: 24px 22px;
-      color: var(--ink);
-      transition: transform 0.16s ease, background 0.16s ease;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .pillar-nav-tile:hover {
-      transform: translateY(-2px);
-      background: #ececf0;
-      text-decoration: none;
+    .demo-pill:hover { color: var(--ink); background: #e8e8ed; }
+    .demo-pill.active { background: var(--ink); color: #ffffff; }
+
+    /* Interactive Topology SVG */
+    .topo-svg-wrap { width: 100%; }
+    .topo-svg { width: 100%; height: auto; display: block; }
+    .topo-node { transition: opacity 0.25s ease; cursor: default; }
+    .topo-node.clickable { cursor: pointer; }
+    .topo-box { fill: #f5f5f7; stroke: rgba(0, 0, 0, 0.08); stroke-width: 1.2; transition: fill 0.25s ease, stroke 0.25s ease, stroke-width 0.25s ease; }
+    .topo-node.clickable:hover .topo-box { stroke: rgba(0, 113, 227, 0.45); stroke-width: 1.6; }
+    .topo-box-hub { fill: #f0fdfa; stroke: rgba(11, 132, 122, 0.24); stroke-width: 1.2; transition: fill 0.25s ease, stroke 0.25s ease; }
+    .topo-box-out { fill: #eef6ff; stroke: rgba(0, 113, 227, 0.24); stroke-width: 1.2; transition: fill 0.25s ease, stroke 0.25s ease; }
+    .topo-kicker { font-size: 11px; font-weight: 600; fill: #86868b; }
+    .topo-kicker-blue { fill: #0071e3; }
+    .topo-kicker-teal { fill: #0b847a; }
+    .topo-kicker-amber { fill: #b26100; }
+    .topo-title { font-size: 15.5px; font-weight: 700; fill: #1d1d1f; }
+    .topo-sub { font-size: 12px; fill: #6e6e73; }
+    .topo-edge {
+      fill: none;
+      stroke: #cbd5e1;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      transition: stroke 0.25s ease, opacity 0.25s ease, stroke-width 0.25s ease;
     }
+    .topo-edge-dashed { stroke-dasharray: 5 5; }
+    .topo-edge-label { font-size: 11px; font-weight: 600; fill: #86868b; transition: opacity 0.25s ease, fill 0.25s ease; }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -24; }
+    }
+
+    /* Highlight rules per demo mode (zero inline styles!) */
+    .topo-svg:not(.mode-all) .topo-node,
+    .topo-svg:not(.mode-all) .topo-edge,
+    .topo-svg:not(.mode-all) .topo-edge-label { opacity: 0.22; }
+
+    /* Mode: tuiqiao */
+    .topo-svg.mode-tuiqiao .n-user,
+    .topo-svg.mode-tuiqiao .n-profile,
+    .topo-svg.mode-tuiqiao .n-hub,
+    .topo-svg.mode-tuiqiao .n-tuiqiao,
+    .topo-svg.mode-tuiqiao .n-out,
+    .topo-svg.mode-tuiqiao .e-up,
+    .topo-svg.mode-tuiqiao .e-pt,
+    .topo-svg.mode-tuiqiao .e-to,
+    .topo-svg.mode-tuiqiao .e-hp,
+    .topo-svg.mode-tuiqiao .lbl-inject { opacity: 1; }
+    .topo-svg.mode-tuiqiao .n-tuiqiao .topo-box,
+    .topo-svg.mode-tuiqiao .n-profile .topo-box { stroke: #0071e3; stroke-width: 2; fill: #f4f9ff; }
+    .topo-svg.mode-tuiqiao .e-up,
+    .topo-svg.mode-tuiqiao .e-pt,
+    .topo-svg.mode-tuiqiao .e-to,
+    .topo-svg.mode-tuiqiao .e-hp { stroke: #0071e3; stroke-width: 2.5; stroke-dasharray: 6 6; animation: flowDash 0.9s linear infinite; }
+    .topo-svg.mode-tuiqiao .lbl-inject { fill: #0071e3; }
+
+    /* Mode: figure */
+    .topo-svg.mode-figure .n-user,
+    .topo-svg.mode-figure .n-profile,
+    .topo-svg.mode-figure .n-hub,
+    .topo-svg.mode-figure .n-figure,
+    .topo-svg.mode-figure .n-out,
+    .topo-svg.mode-figure .e-up,
+    .topo-svg.mode-figure .e-pf,
+    .topo-svg.mode-figure .e-fo,
+    .topo-svg.mode-figure .e-hp,
+    .topo-svg.mode-figure .lbl-inject { opacity: 1; }
+    .topo-svg.mode-figure .n-figure .topo-box { stroke: #0b847a; stroke-width: 2; fill: #f0fdfa; }
+    .topo-svg.mode-figure .e-up,
+    .topo-svg.mode-figure .e-pf,
+    .topo-svg.mode-figure .e-fo,
+    .topo-svg.mode-figure .e-hp { stroke: #0b847a; stroke-width: 2.5; stroke-dasharray: 6 6; animation: flowDash 0.9s linear infinite; }
+    .topo-svg.mode-figure .lbl-inject { fill: #0b847a; }
+
+    /* Mode: ppt */
+    .topo-svg.mode-ppt .n-user,
+    .topo-svg.mode-ppt .n-profile,
+    .topo-svg.mode-ppt .n-hub,
+    .topo-svg.mode-ppt .n-ppt,
+    .topo-svg.mode-ppt .n-out,
+    .topo-svg.mode-ppt .e-up,
+    .topo-svg.mode-ppt .e-pp,
+    .topo-svg.mode-ppt .e-po,
+    .topo-svg.mode-ppt .e-hp,
+    .topo-svg.mode-ppt .lbl-inject { opacity: 1; }
+    .topo-svg.mode-ppt .n-ppt .topo-box { stroke: #b26100; stroke-width: 2; fill: #fffbeb; }
+    .topo-svg.mode-ppt .e-up,
+    .topo-svg.mode-ppt .e-pp,
+    .topo-svg.mode-ppt .e-po,
+    .topo-svg.mode-ppt .e-hp { stroke: #b26100; stroke-width: 2.5; stroke-dasharray: 6 6; animation: flowDash 0.9s linear infinite; }
+    .topo-svg.mode-ppt .lbl-inject { fill: #b26100; }
+
+    /* Mode: feedback */
+    .topo-svg.mode-feedback .n-out,
+    .topo-svg.mode-feedback .n-hub,
+    .topo-svg.mode-feedback .n-profile,
+    .topo-svg.mode-feedback .e-oh,
+    .topo-svg.mode-feedback .e-hp,
+    .topo-svg.mode-feedback .lbl-feedback,
+    .topo-svg.mode-feedback .lbl-inject { opacity: 1; }
+    .topo-svg.mode-feedback .n-hub .topo-box-hub { stroke: #0b847a; stroke-width: 2.2; }
+    .topo-svg.mode-feedback .e-oh,
+    .topo-svg.mode-feedback .e-hp { stroke: #0b847a; stroke-width: 2.6; stroke-dasharray: 6 6; animation: flowDash 0.9s linear infinite; }
+    .topo-svg.mode-feedback .lbl-feedback,
+    .topo-svg.mode-feedback .lbl-inject { fill: #0b847a; }
+
+    /* Mobile Fallback Topology (readable text on phones) */
+    .topo-mobile { display: none; flex-direction: column; gap: 10px; }
+    .topo-m-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .topo-m-card b { font-size: 14.5px; color: var(--ink); }
+    .topo-m-card span { font-size: 12.5px; color: var(--ink-secondary); }
+    .topo-m-arrow { text-align: center; font-size: 12px; color: var(--ink-muted); font-weight: 600; }
+
+    /* I/O Caption Strip beneath Topology */
+    .topo-io {
+      background: var(--bg-alt);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.5fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .io-col { display: flex; flex-direction: column; gap: 3px; }
+    .io-tag { font-size: 11px; font-weight: 700; color: var(--blue); letter-spacing: 0.02em; }
+    .io-val { font-size: 13.5px; font-weight: 500; color: var(--ink); line-height: 1.45; }
+
+    /* Act 3: 3 Independent Pillars */
+    .pillars-stack { display: flex; flex-direction: column; gap: 22px; }
     .kicker-blue { color: var(--blue); }
     .kicker-teal { color: var(--teal); }
     .kicker-amber { color: var(--amber); }
-    .tile-kicker {
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .pillar-nav-tile h3 {
-      margin: 2px 0 0;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-    .pillar-nav-tile p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-secondary);
-      flex: 1;
-    }
-    .tile-jump {
-      margin-top: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--blue);
-    }
+    .tile-kicker { font-size: 12px; font-weight: 600; }
+    .overview-label { font-size: 12px; font-weight: 600; color: var(--ink-muted); }
 
-    .support-arrow {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--ink-muted);
-      padding: 2px 0;
-    }
-
-    .base-strip {
-      background: var(--bg-alt);
-      border-radius: var(--radius-lg);
-      padding: 22px 26px;
-      display: grid;
-      grid-template-columns: 1fr 1px 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-    .base-divider {
-      height: 100%;
-      min-height: 44px;
-      background: var(--line);
-    }
-    .base-item h4 {
-      margin: 4px 0 4px;
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-    .base-item p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-    }
-
-    /* Act 3: 3 Independent Pillars Showcase */
-    .pillars-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 22px;
-    }
-
-    /* Pillar 1: Flagship Dark Card (Tuiqiao — Research + Paper + Grant) */
     .tuiqiao-card {
       background: var(--bg-dark);
       color: #f5f5f7;
@@ -327,31 +355,11 @@
       flex-direction: column;
       gap: 28px;
     }
-    .tuiqiao-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .tuiqiao-head-left {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .tuiqiao-title-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-    }
-    .tuiqiao-top h3 {
-      margin: 0;
-      font-size: clamp(26px, 3.2vw, 34px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.18;
-    }
+    .tuiqiao-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+    .tuiqiao-head-left { display: flex; flex-direction: column; gap: 6px; }
+    .tuiqiao-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .tuiqiao-top h3 { margin: 0; font-size: clamp(26px, 3.2vw, 34px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; }
+    .tuiqiao-desc { margin: 0; font-size: 14.5px; color: #a1a1a6; max-width: 420px; line-height: 1.55; }
     .logic-trigger-dark {
       border: 1px solid rgba(255, 255, 255, 0.22);
       background: rgba(255, 255, 255, 0.08);
@@ -363,48 +371,9 @@
       cursor: pointer;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .logic-trigger-dark:hover {
-      background: rgba(255, 255, 255, 0.18);
-      border-color: rgba(255, 255, 255, 0.36);
-    }
-    .pillar-head-row {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .logic-trigger-light {
-      border: 0;
-      background: #ffffff;
-      color: var(--blue);
-      font-size: 12.5px;
-      font-weight: 500;
-      padding: 6px 13px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-    .logic-trigger-light:hover {
-      background: var(--blue);
-      color: #ffffff;
-    }
-    .tuiqiao-desc {
-      margin: 0;
-      font-size: 14.5px;
-      color: #a1a1a6;
-      max-width: 420px;
-      line-height: 1.55;
-    }
+    .logic-trigger-dark:hover { background: rgba(255, 255, 255, 0.18); border-color: rgba(255, 255, 255, 0.36); }
 
-    /* Compact Dual-Track Ribbon inside Pillar 1 */
-    .track-ribbon {
-      display: grid;
-      grid-template-columns: 1fr 176px 1fr;
-      gap: 12px;
-      align-items: stretch;
-    }
+    .track-ribbon { display: grid; grid-template-columns: 1fr 176px 1fr; gap: 12px; align-items: stretch; }
     .ribbon-node {
       background: var(--surface-dark);
       border: 1px solid transparent;
@@ -418,10 +387,7 @@
       gap: 3px;
       transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .ribbon-node:hover, .ribbon-node.active {
-      background: var(--surface-dark-hover);
-      border-color: rgba(102, 178, 255, 0.45);
-    }
+    .ribbon-node:hover, .ribbon-node.active { background: var(--surface-dark-hover); border-color: rgba(102, 178, 255, 0.45); }
     .ribbon-node b { font-size: 15px; font-weight: 600; }
     .ribbon-node span { font-size: 12.5px; color: #a1a1a6; }
     .ribbon-bridge {
@@ -439,23 +405,8 @@
     .ribbon-bridge b { font-size: 14px; color: var(--blue-light); }
     .ribbon-bridge span { font-size: 11.5px; color: #c7d9ec; }
 
-    /* Dark Segmented Switcher inside Pillar 1 */
-    .dark-seg-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 22px;
-      border-top: 1px solid var(--line-dark);
-    }
-    .dark-seg-bar {
-      display: inline-flex;
-      gap: 4px;
-      background: #2c2c2e;
-      padding: 4px;
-      border-radius: var(--radius-pill);
-    }
+    .dark-seg-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 22px; border-top: 1px solid var(--line-dark); }
+    .dark-seg-bar { display: inline-flex; gap: 4px; background: #2c2c2e; padding: 4px; border-radius: var(--radius-pill); }
     .dark-seg-btn {
       border: 0;
       background: transparent;
@@ -468,75 +419,19 @@
       transition: all 0.15s ease;
     }
     .dark-seg-btn:hover { color: #ffffff; }
-    .dark-seg-btn.active {
-      background: #ffffff;
-      color: var(--ink);
-      font-weight: 600;
-    }
-    .dark-mode-note {
-      font-size: 12.5px;
-      color: #86868b;
-    }
+    .dark-seg-btn.active { background: #ffffff; color: var(--ink); font-weight: 600; }
+    .dark-mode-note { font-size: 12.5px; color: #86868b; }
 
-    .tuiqiao-body {
-      display: grid;
-      grid-template-columns: 1.12fr 0.88fr;
-      gap: 32px;
-      align-items: center;
-    }
-    .tuiqiao-left h4 {
-      margin: 0 0 10px;
-      font-size: clamp(22px, 2.6vw, 26px);
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-      text-wrap: balance;
-    }
-    .tuiqiao-summary {
-      margin: 0 0 20px;
-      font-size: 15px;
-      color: #a1a1a6;
-    }
-    .dark-points {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .dark-points li {
-      font-size: 14px;
-      color: #c7c7cc;
-      padding-left: 12px;
-      border-left: 2px solid rgba(102, 178, 255, 0.5);
-    }
-    .dark-points b {
-      color: #ffffff;
-      font-weight: 600;
-      margin-right: 6px;
-    }
+    .tuiqiao-body { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 32px; align-items: center; }
+    .tuiqiao-left h4 { margin: 0 0 10px; font-size: clamp(22px, 2.6vw, 26px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.25; text-wrap: balance; }
+    .tuiqiao-summary { margin: 0 0 20px; font-size: 15px; color: #a1a1a6; }
+    .dark-points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+    .dark-points li { font-size: 14px; color: #c7c7cc; padding-left: 12px; border-left: 2px solid rgba(102, 178, 255, 0.5); }
+    .dark-points b { color: #ffffff; font-weight: 600; margin-right: 6px; }
 
-    .dark-prompt-box {
-      background: var(--surface-dark);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .prompt-kicker-dark {
-      font-size: 12px;
-      font-weight: 600;
-      color: #86868b;
-    }
-    .dark-prompt-quote {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 600;
-      color: #ffffff;
-      line-height: 1.45;
-    }
+    .dark-prompt-box { background: var(--surface-dark); border-radius: var(--radius-lg); padding: 24px; display: flex; flex-direction: column; gap: 16px; }
+    .prompt-kicker-dark { font-size: 12px; font-weight: 600; color: #86868b; }
+    .dark-prompt-quote { margin: 0; font-size: 18px; font-weight: 600; color: #ffffff; line-height: 1.45; }
     .btn-apple-sm {
       background: var(--blue);
       color: #fff;
@@ -568,54 +463,31 @@
     .dark-alt-btn:hover { background: rgba(255, 255, 255, 0.12); }
     .alt-copy-dark { font-size: 12px; font-weight: 600; color: var(--blue-light); flex-shrink: 0; }
 
-    /* Pillars 2 & 3: Twin Apple Bento Cards (PaperFigure & PPTLab) */
-    .twin-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
+    /* Pillars 2 & 3 */
+    .twin-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .pillar-card { background: var(--bg-alt); border-radius: var(--radius-xl); padding: 34px 32px; display: flex; flex-direction: column; gap: 16px; }
+    .pillar-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .pillar-card h3 { margin: 4px 0 0; font-size: 28px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; }
+    .logic-trigger-light {
+      border: 0;
+      background: #ffffff;
+      color: var(--blue);
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    .pillar-card {
-      background: var(--bg-alt);
-      border-radius: var(--radius-xl);
-      padding: 34px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .pillar-card h3 {
-      margin: 4px 0 0;
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-    }
-    .pillar-summary {
-      margin: 0;
-      font-size: 15px;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-    }
-    .light-points {
-      list-style: none;
-      margin: 4px 0 8px;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-    }
-    .light-points li {
-      font-size: 14px;
-      color: var(--ink-secondary);
-      padding-left: 12px;
-      border-left: 2px solid rgba(0, 0, 0, 0.14);
-    }
+    .logic-trigger-light:hover { background: var(--blue); color: #ffffff; }
+    .pillar-summary { margin: 0; font-size: 15px; color: var(--ink-secondary); line-height: 1.55; }
+    .light-points { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+    .light-points li { font-size: 14px; color: var(--ink-secondary); padding-left: 12px; border-left: 2px solid rgba(0, 0, 0, 0.14); }
     .light-points.teal li { border-left-color: rgba(11, 132, 122, 0.45); }
     .light-points.amber li { border-left-color: rgba(178, 97, 0, 0.45); }
-    .light-points b {
-      color: var(--ink);
-      font-weight: 600;
-      margin-right: 6px;
-    }
+    .light-points b { color: var(--ink); font-weight: 600; margin-right: 6px; }
     .light-prompt-box {
       margin-top: auto;
       background: #ffffff;
@@ -626,18 +498,8 @@
       gap: 12px;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
     }
-    .prompt-kicker-light {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-    .light-prompt-quote {
-      margin: 0;
-      font-size: 15.5px;
-      font-weight: 600;
-      color: var(--ink);
-      line-height: 1.45;
-    }
+    .prompt-kicker-light { font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+    .light-prompt-quote { margin: 0; font-size: 15.5px; font-weight: 600; color: var(--ink); line-height: 1.45; }
     .light-alt-btn {
       background: var(--bg-alt);
       border: 0;
@@ -667,17 +529,8 @@
       justify-content: space-between;
       gap: 16px;
     }
-    .base-action-text h4 {
-      margin: 4px 0 0;
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-    }
-    .base-action-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .base-action-text h4 { margin: 4px 0 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+    .base-action-btns { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn-soft {
       background: #ffffff;
       border: 0;
@@ -693,13 +546,7 @@
     .btn-soft:hover { background: var(--ink); color: #ffffff; }
 
     /* Act 4: What's New */
-    .filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 28px;
-    }
+    .filter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
     .pill-filter {
       border: 0;
       background: #ffffff;
@@ -713,82 +560,22 @@
     }
     .pill-filter:hover { color: var(--ink); }
     .pill-filter.active { background: var(--ink); color: #ffffff; }
-    .release-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .rel-card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .rel-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
+    .release-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .rel-card { background: #ffffff; border-radius: var(--radius-lg); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+    .rel-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12.5px; color: var(--ink-muted); }
     .rel-repo { font-weight: 600; color: var(--ink); }
-    .rel-ver {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--blue);
-      font-weight: 600;
-      margin-left: 6px;
-    }
-    .rel-card h3 {
-      margin: 2px 0 0;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.3;
-    }
-    .rel-card p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-secondary);
-      line-height: 1.6;
-      flex: 1;
-    }
+    .rel-ver { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--blue); font-weight: 600; margin-left: 6px; }
+    .rel-card h3 { margin: 2px 0 0; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+    .rel-card p { margin: 0; font-size: 14px; color: var(--ink-secondary); line-height: 1.6; flex: 1; }
     .rel-more-link { font-size: 13.5px; font-weight: 500; margin-top: 6px; width: fit-content; }
     .center-more { text-align: center; margin-top: 26px; }
-    .btn-ghost {
-      background: transparent;
-      border: 0;
-      color: var(--blue);
-      font-size: 15px;
-      font-weight: 500;
-      cursor: pointer;
-      padding: 6px 12px;
-    }
+    .btn-ghost { background: transparent; border: 0; color: var(--blue); font-size: 15px; font-weight: 500; cursor: pointer; padding: 6px 12px; }
     .btn-ghost:hover { text-decoration: underline; }
 
     /* Act 5: Quickstart */
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .step-tile {
-      background: var(--bg-alt);
-      border-radius: var(--radius-lg);
-      padding: 30px 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .step-num {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--ink-muted);
-      line-height: 1;
-    }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .step-tile { background: var(--bg-alt); border-radius: var(--radius-lg); padding: 30px 26px; display: flex; flex-direction: column; gap: 10px; }
+    .step-num { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; color: var(--ink-muted); line-height: 1; }
     .step-tile h4 { margin: 6px 0 0; font-size: 19px; font-weight: 700; }
     .step-tile p { margin: 0; font-size: 14px; color: var(--ink-secondary); flex: 1; }
     .step-action {
@@ -805,22 +592,10 @@
     .step-action:hover { text-decoration: underline; }
 
     /* Footer */
-    footer {
-      background: var(--bg-alt);
-      border-top: 1px solid var(--line);
-      padding: 28px 0;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    footer { background: var(--bg-alt); border-top: 1px solid var(--line); padding: 28px 0; font-size: 12px; color: var(--ink-muted); }
+    .footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
 
-    /* Apple-style Frosted Logic Sheet Modal */
-    body.modal-open { overflow: hidden; }
+    /* Apple Frosted Modal Sheet with Native SVG Flowcharts */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -836,14 +611,11 @@
       pointer-events: none;
       transition: opacity 0.2s ease;
     }
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
     .modal-sheet {
       width: 100%;
-      max-width: 820px;
-      max-height: 88vh;
+      max-width: 840px;
+      max-height: 89vh;
       overflow-y: auto;
       background: #ffffff;
       border-radius: var(--radius-xl);
@@ -851,14 +623,12 @@
       transform: translateY(14px) scale(0.985);
       transition: transform 0.22s ease;
     }
-    .modal-backdrop.open .modal-sheet {
-      transform: translateY(0) scale(1);
-    }
+    .modal-backdrop.open .modal-sheet { transform: translateY(0) scale(1); }
     .modal-topbar {
       position: sticky;
       top: 0;
       z-index: 2;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
@@ -868,11 +638,7 @@
       justify-content: space-between;
       gap: 12px;
     }
-    .modal-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .modal-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .modal-tab {
       border: 0;
       background: var(--bg-alt);
@@ -904,135 +670,86 @@
     }
     .modal-close:hover { background: #e5e5ea; color: var(--ink); }
 
-    .modal-body {
-      padding: 28px 32px 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-    .modal-kicker {
-      font-size: 12px;
-      font-weight: 600;
-    }
+    .modal-body { padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 20px; }
+    .modal-kicker { font-size: 12px; font-weight: 600; }
     .modal-kicker.blue { color: var(--blue); }
     .modal-kicker.teal { color: var(--teal); }
     .modal-kicker.amber { color: var(--amber); }
     .modal-kicker.slate { color: var(--ink-secondary); }
     .modal-head h3 {
-      margin: 6px 0 8px;
+      margin: 6px 0 0;
       font-size: clamp(22px, 3vw, 28px);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.22;
       text-wrap: balance;
     }
-    .modal-principle {
-      margin: 0;
-      font-size: 15px;
-      color: var(--ink-secondary);
-      line-height: 1.6;
-    }
 
-    .flow-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-    .flow-block {
-      background: var(--bg-alt);
-      border-radius: var(--radius-lg);
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
+    /* Before -> After 1-Second Contrast */
+    .contrast-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 12px;
     }
-    .flow-block-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--ink-secondary);
-    }
-    .flow-steps {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .flow-steps.cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-    .flow-step {
-      background: #ffffff;
+    .contrast-card {
       border-radius: var(--radius-md);
-      padding: 12px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-    .flow-step b {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-    }
-    .flow-step span {
-      font-size: 12px;
-      color: var(--ink-secondary);
-      line-height: 1.45;
-    }
-    .flow-bridge {
-      background: rgba(0, 113, 227, 0.08);
-      border: 1px solid rgba(0, 113, 227, 0.22);
-      border-radius: var(--radius-lg);
-      padding: 14px 18px;
+      padding: 13px 16px;
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
-    .flow-bridge b { font-size: 14px; color: var(--blue); }
-    .flow-bridge span { font-size: 13px; color: var(--ink-secondary); line-height: 1.5; }
-    .flow-note {
+    .contrast-before { background: #f5f5f7; }
+    .contrast-after { background: #eef6ff; }
+    .contrast-tag { font-size: 11px; font-weight: 700; color: var(--ink-muted); }
+    .contrast-after .contrast-tag { color: var(--blue); }
+    .contrast-card p { margin: 0; font-size: 13px; color: var(--ink); line-height: 1.5; }
+
+    /* Modal Native SVG Flowchart */
+    .modal-svg-wrap {
       background: var(--bg-alt);
       border-radius: var(--radius-lg);
-      padding: 16px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      padding: 16px 14px;
     }
-    .flow-note b { font-size: 14px; color: var(--ink); }
-    .flow-note span { font-size: 13px; color: var(--ink-secondary); line-height: 1.55; }
+    .modal-svg { width: 100%; height: auto; display: block; }
+    .ms-band { fill: #ffffff; stroke: rgba(0, 0, 0, 0.06); stroke-width: 1; }
+    .ms-band-blue { fill: #eef6ff; stroke: rgba(0, 113, 227, 0.25); stroke-width: 1.2; }
+    .ms-band-teal { fill: #f0fdfa; stroke: rgba(11, 132, 122, 0.25); stroke-width: 1.2; }
+    .ms-node { fill: #f5f5f7; stroke: rgba(0, 0, 0, 0.08); stroke-width: 1; }
+    .ms-node-white { fill: #ffffff; stroke: rgba(0, 0, 0, 0.09); stroke-width: 1.1; }
+    .ms-node-accent { fill: #0071e3; }
+    .ms-node-teal { fill: #0b847a; }
+    .ms-node-amber { fill: #b26100; }
+    .ms-label { font-size: 11px; font-weight: 700; fill: #6e6e73; }
+    .ms-label-blue { fill: #0071e3; }
+    .ms-label-teal { fill: #0b847a; }
+    .ms-title { font-size: 12.5px; font-weight: 700; fill: #1d1d1f; }
+    .ms-title-white { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    .ms-sub { font-size: 11px; fill: #6e6e73; }
+    .ms-sub-white { font-size: 11px; fill: rgba(255, 255, 255, 0.85); }
+    .ms-arrow { fill: none; stroke: #94a3b8; stroke-width: 1.6; stroke-linecap: round; }
+    .ms-arrow-blue { fill: none; stroke: #0071e3; stroke-width: 1.9; stroke-linecap: round; }
+    .ms-arrow-teal { fill: none; stroke: #0b847a; stroke-width: 1.9; stroke-linecap: round; }
+    .ms-arrow-amber { fill: none; stroke: #b26100; stroke-width: 1.9; stroke-linecap: round; }
+    .ms-dashed { stroke-dasharray: 5 4; }
+    .ms-edge-txt { font-size: 10.5px; font-weight: 600; fill: #6e6e73; }
+    .ms-edge-blue { fill: #0071e3; }
+    .ms-edge-teal { fill: #0b847a; }
+    .ms-edge-amber { fill: #b26100; }
 
-    .guardrail-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-    .guardrail-box {
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .guardrail-tag {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
+    /* Mobile Modal Flowchart Fallback */
+    .modal-mobile-flows { display: none; flex-direction: column; gap: 10px; }
+    .mm-block { background: var(--bg-alt); border-radius: var(--radius-md); padding: 13px 15px; display: flex; flex-direction: column; gap: 4px; }
+    .mm-block b { font-size: 12.5px; color: var(--blue); }
+    .mm-block span { font-size: 13px; color: var(--ink); line-height: 1.5; }
+
+    .guardrail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .guardrail-box { border: 1px solid var(--line); border-radius: var(--radius-md); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+    .guardrail-tag { font-size: 11px; font-weight: 600; color: var(--ink-muted); }
     .guardrail-box b { font-size: 14px; color: var(--ink); }
     .guardrail-box span { font-size: 12.5px; color: var(--ink-secondary); line-height: 1.5; }
 
-    .modal-footer {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--line);
-    }
-    .modal-share-hint {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
+    .modal-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--line); }
+    .modal-share-hint { font-size: 12px; color: var(--ink-muted); }
 
     /* Toast */
     .toast {
@@ -1056,15 +773,16 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 900px) {
-      .pillar-nav-grid, .track-ribbon, .tuiqiao-body, .twin-grid, .release-grid, .steps-grid {
+      .track-ribbon, .tuiqiao-body, .twin-grid, .release-grid, .steps-grid, .topo-io, .contrast-row, .guardrail-grid {
         grid-template-columns: 1fr;
       }
-      .flow-steps, .flow-steps.cols-3, .guardrail-grid { grid-template-columns: 1fr; }
-      .base-strip { grid-template-columns: 1fr; gap: 16px; }
-      .base-divider { min-height: 1px; height: 1px; width: 100%; }
       .tuiqiao-card, .pillar-card { padding: 28px 24px; }
-      .overview-panel { padding: 24px; }
-      .modal-body { padding: 22px 20px 24px; }
+      .overview-panel { padding: 24px 20px; }
+      .modal-body { padding: 20px 18px 24px; }
+    }
+    @media (max-width: 680px) {
+      .topo-svg-wrap, .modal-svg-wrap { display: none; }
+      .topo-mobile, .modal-mobile-flows { display: flex; }
     }
     @media (max-width: 640px) {
       .band { padding: 64px 0; }
@@ -1111,49 +829,117 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">一套底座，三大板块。</h2>
-          <p class="section-lead">底座管调度、经验与同步；三大业务各自独立，按需直接用。</p>
+          <p class="section-lead">点下方演示按钮，看一句需求怎么流过底座、工坊与回流闭环。</p>
         </div>
 
         <div class="overview-panel">
-          <div class="overview-label">上层 · 三大独立板块（按交付物分开，点击直达）</div>
-          <div class="pillar-nav-grid">
-            <a class="pillar-nav-tile" href="#pillar-tuiqiao">
-              <span class="tile-kicker kicker-blue">板块一 · Tuiqiao</span>
-              <h3>科研与写作</h3>
-              <p>做研究、写论文、写本子合在这一块。</p>
-              <span class="tile-jump">看用法 ›</span>
-            </a>
+          <div class="demo-bar" id="topo-demo-bar" role="tablist" aria-label="链路演示切换"></div>
 
-            <a class="pillar-nav-tile" href="#pillar-figure">
-              <span class="tile-kicker kicker-teal">板块二 · PaperFigure</span>
-              <h3>科研绘图</h3>
-              <p>顶会选型、护栏模板与实验表格规范。</p>
-              <span class="tile-jump">看用法 ›</span>
-            </a>
+          <div class="topo-svg-wrap">
+            <svg id="topo-svg" class="topo-svg mode-all" viewBox="0 0 920 358" role="img" aria-label="TuTStudio 一套底座三大板块交互拓扑图">
+              <defs>
+                <marker id="arr-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1 L 9 5 L 1 9 z" fill="#cbd5e1" />
+                </marker>
+                <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1 L 9 5 L 1 9 z" fill="#0071e3" />
+                </marker>
+                <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1 L 9 5 L 1 9 z" fill="#0b847a" />
+                </marker>
+                <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 1 1 L 9 5 L 1 9 z" fill="#b26100" />
+                </marker>
+              </defs>
 
-            <a class="pillar-nav-tile" href="#pillar-ppt">
-              <span class="tile-kicker kicker-amber">板块三 · PPTLab</span>
-              <h3>学术汇报</h3>
-              <p>可编辑 PPTX、渲染质检与截图重建。</p>
-              <span class="tile-jump">看用法 ›</span>
-            </a>
+              <!-- Edges -->
+              <path id="e-up" class="topo-edge e-up" d="M 152 134 L 214 134" marker-end="url(#arr-gray)" />
+              <path id="e-pt" class="topo-edge e-pt" d="M 398 118 C 440 118, 442 52, 482 52" marker-end="url(#arr-gray)" />
+              <path id="e-pf" class="topo-edge e-pf" d="M 398 134 L 482 134" marker-end="url(#arr-gray)" />
+              <path id="e-pp" class="topo-edge e-pp" d="M 398 150 C 440 150, 442 216, 482 216" marker-end="url(#arr-gray)" />
+
+              <path id="e-to" class="topo-edge e-to" d="M 718 52 C 748 52, 748 118, 770 118" marker-end="url(#arr-gray)" />
+              <path id="e-fo" class="topo-edge e-fo" d="M 718 134 L 770 134" marker-end="url(#arr-gray)" />
+              <path id="e-po" class="topo-edge e-po" d="M 718 216 C 748 216, 748 150, 770 150" marker-end="url(#arr-gray)" />
+
+              <!-- Base Injection (ExperienceHub -> AgentProfile) -->
+              <path id="e-hp" class="topo-edge topo-edge-dashed e-hp" d="M 308 278 L 308 190" marker-end="url(#arr-gray)" />
+              <text class="topo-edge-label lbl-inject" x="318" y="240">注入方法与避坑</text>
+
+              <!-- Feedback Return Loop (Outcome -> ExperienceHub) -->
+              <path id="e-oh" class="topo-edge topo-edge-dashed e-oh" d="M 840 180 L 840 308 Q 840 314 834 314 L 724 314" marker-end="url(#arr-gray)" />
+              <text class="topo-edge-label lbl-feedback" x="822" y="336" text-anchor="middle">新经验提 PR 回流</text>
+
+              <!-- Node: User -->
+              <g class="topo-node n-user">
+                <rect class="topo-box" x="14" y="92" width="138" height="84" rx="18" />
+                <text class="topo-kicker" x="32" y="118">使用入口</text>
+                <text class="topo-title" x="32" y="142">你提需求</text>
+                <text class="topo-sub" x="32" y="162">大白话直接开口</text>
+              </g>
+
+              <!-- Node: AgentProfile -->
+              <g class="topo-node n-profile clickable" data-open-logic="base">
+                <rect class="topo-box" x="218" y="84" width="180" height="100" rx="20" />
+                <text class="topo-kicker topo-kicker-blue" x="238" y="112">底座 · 自动总管</text>
+                <text class="topo-title" x="238" y="138">AgentProfile</text>
+                <text class="topo-sub" x="238" y="160">自动调度 · 一键同步</text>
+              </g>
+
+              <!-- Pillar 1: Tuiqiao -->
+              <g class="topo-node n-tuiqiao clickable" data-jump-anchor="pillar-tuiqiao">
+                <rect class="topo-box" x="486" y="20" width="232" height="64" rx="16" />
+                <circle cx="506" cy="43" r="4.5" fill="#0071e3" />
+                <text class="topo-kicker topo-kicker-blue" x="518" y="47">板块一 · Tuiqiao</text>
+                <text class="topo-title" x="502" y="70">科研与写作</text>
+                <text class="topo-sub" x="594" y="69">研究 · 论文 · 本子</text>
+              </g>
+
+              <!-- Pillar 2: PaperFigure -->
+              <g class="topo-node n-figure clickable" data-jump-anchor="pillar-figure">
+                <rect class="topo-box" x="486" y="102" width="232" height="64" rx="16" />
+                <circle cx="506" cy="125" r="4.5" fill="#0b847a" />
+                <text class="topo-kicker topo-kicker-teal" x="518" y="129">板块二 · PaperFigure</text>
+                <text class="topo-title" x="502" y="152">科研绘图</text>
+                <text class="topo-sub" x="578" y="151">顶会选型 · 护栏模板</text>
+              </g>
+
+              <!-- Pillar 3: PPTLab -->
+              <g class="topo-node n-ppt clickable" data-jump-anchor="pillar-ppt">
+                <rect class="topo-box" x="486" y="184" width="232" height="64" rx="16" />
+                <circle cx="506" cy="207" r="4.5" fill="#b26100" />
+                <text class="topo-kicker topo-kicker-amber" x="518" y="211">板块三 · PPTLab</text>
+                <text class="topo-title" x="502" y="234">学术汇报</text>
+                <text class="topo-sub" x="578" y="233">可编辑 PPT · 渲染质检</text>
+              </g>
+
+              <!-- Node: Outcome -->
+              <g class="topo-node n-out">
+                <rect class="topo-box-out" x="774" y="92" width="132" height="84" rx="18" />
+                <text class="topo-kicker topo-kicker-blue" x="792" y="118">最终产出</text>
+                <text class="topo-title" id="svg-out-title" x="792" y="142">成品交付</text>
+                <text class="topo-sub" id="svg-out-sub" x="792" y="162">稿件 / 图 / PPT</text>
+              </g>
+
+              <!-- Base Node: ExperienceHub -->
+              <g class="topo-node n-hub clickable" data-open-logic="base">
+                <rect class="topo-box-hub" x="218" y="278" width="500" height="64" rx="18" />
+                <text class="topo-kicker topo-kicker-teal" x="240" y="303">底座 · 经验大脑</text>
+                <text class="topo-title" x="348" y="304">ExperienceHub</text>
+                <text class="topo-sub" x="240" y="326">沉淀 7 大领域方法与踩坑指南 · 做完课题的新规律通过 PR 持续回流</text>
+              </g>
+            </svg>
           </div>
 
-          <div class="support-arrow">↑ 全程自动调度与方法支撑 ↑</div>
-
-          <div class="base-strip">
-            <div class="base-item">
-              <span class="overview-label">底座 · 自动总管</span>
-              <h4>AgentProfile</h4>
-              <p>开口自动唤醒对应板块，一句话安全同步全部团队仓库。</p>
-            </div>
-            <div class="base-divider" aria-hidden="true"></div>
-            <div class="base-item">
-              <span class="overview-label">底座 · 经验大脑</span>
-              <h4>ExperienceHub</h4>
-              <p>沉淀 7 大领域方法与避坑指南；新经验可提 PR 回流全队。</p>
-            </div>
+          <div class="topo-mobile" id="topo-mobile">
+            <div class="topo-m-card"><b>① 你提需求 → AgentProfile 自动调度</b><span>大白话开口，自动匹配规则与技能，一键同步全仓。</span></div>
+            <div class="topo-m-arrow">↓ 按需进入三大独立板块 ↓</div>
+            <div class="topo-m-card"><b>② 科研与写作（Tuiqiao） · 科研绘图（PaperFigure） · 学术汇报（PPTLab）</b><span>分别交付研究/论文/本子、顶会矢量图与可编辑 PPTX。</span></div>
+            <div class="topo-m-arrow">⇅ 统一经验大脑持续喂养与回流 ⇅</div>
+            <div class="topo-m-card"><b>③ ExperienceHub（经验回流飞轮）</b><span>用时注入避坑方法，实战新规律脱敏提 PR 回流给全队。</span></div>
           </div>
+
+          <div class="topo-io" id="topo-io"></div>
         </div>
       </div>
     </section>
@@ -1162,7 +948,7 @@
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">三大板块，各管各的事。</h2>
-          <p class="section-lead">不用跨块拼凑——找到你今天要交付的东西，复制口令直接开口。</p>
+          <p class="section-lead">找到你今天要交付的东西，复制口令直接开口；想看内部机制点「了解背后逻辑」。</p>
         </div>
 
         <div class="pillars-stack">
@@ -1262,7 +1048,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./site-data.js?v=20261216-6"></script>
+  <script src="./site-data.js?v=20261216-7"></script>
   <script>
     (function () {
       const data = window.TUTSTUDIO_DATA;
@@ -1313,11 +1099,12 @@
       $("btn-copy-scaffold").addEventListener("click", () => copyText(data.meta.scaffoldPrompt, "新课题目录口令"));
 
       // State
+      let activeDemo = "all";
       let activeMode = data.tuiqiaoModes[0].id;
       let activeRepo = "all";
       let showAllReleases = false;
 
-      // Quiet version bar -> jump & filter releases
+      // Quiet version bar
       $("version-bar").innerHTML = data.repoVersions.map((r) => `
         <button class="ver-link" type="button" data-jump-repo="${esc(r.name)}">
           <b>${esc(r.name)}</b>
@@ -1335,15 +1122,69 @@
         });
       });
 
-      // Pillar 1: Tuiqiao (Research + Paper + Grant)
+      // Interactive SVG Topology
+      const topoEdgeMarkerMap = {
+        all: {},
+        tuiqiao: { "e-up": "blue", "e-pt": "blue", "e-to": "blue", "e-hp": "blue" },
+        figure: { "e-up": "teal", "e-pf": "teal", "e-fo": "teal", "e-hp": "teal" },
+        ppt: { "e-up": "amber", "e-pp": "amber", "e-po": "amber", "e-hp": "amber" },
+        feedback: { "e-oh": "teal", "e-hp": "teal" }
+      };
+
+      function renderTopoDemo() {
+        const bar = $("topo-demo-bar");
+        bar.innerHTML = data.topoDemos.map((d) => `
+          <button
+            class="demo-pill ${activeDemo === d.id ? "active" : ""}"
+            type="button"
+            role="tab"
+            aria-selected="${activeDemo === d.id ? "true" : "false"}"
+            data-demo="${esc(d.id)}"
+          >${esc(d.label)}</button>
+        `).join("");
+
+        bar.querySelectorAll("[data-demo]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeDemo = btn.dataset.demo;
+            renderTopoDemo();
+          });
+        });
+
+        const item = data.topoDemos.find((d) => d.id === activeDemo) || data.topoDemos[0];
+        const svg = $("topo-svg");
+        svg.setAttribute("class", "topo-svg mode-" + item.id);
+
+        const activeMarkers = topoEdgeMarkerMap[item.id] || {};
+        ["e-up", "e-pt", "e-pf", "e-pp", "e-to", "e-fo", "e-po", "e-hp", "e-oh"].forEach((eid) => {
+          const el = $(eid);
+          if (!el) return;
+          const color = activeMarkers[eid] || "gray";
+          el.setAttribute("marker-end", "url(#arr-" + color + ")");
+        });
+
+        $("svg-out-title").textContent = item.outTitle;
+        $("svg-out-sub").textContent = item.outSub;
+
+        $("topo-io").innerHTML = `
+          <div class="io-col"><span class="io-tag">你输入什么</span><span class="io-val">${esc(item.input)}</span></div>
+          <div class="io-col"><span class="io-tag">系统怎么流转</span><span class="io-val">${esc(item.process)}</span></div>
+          <div class="io-col"><span class="io-tag">你拿到什么</span><span class="io-val">${esc(item.output)}</span></div>
+        `;
+      }
+
+      document.querySelectorAll("[data-jump-anchor]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const target = $(el.dataset.jumpAnchor);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Pillar 1: Tuiqiao
       function renderTuiqiao() {
         const mode = data.tuiqiaoModes.find((m) => m.id === activeMode) || data.tuiqiaoModes[0];
-
-        // Ribbon active state
         $("ribbon-research").classList.toggle("active", activeMode === "research");
         $("ribbon-paper").classList.toggle("active", activeMode === "paper");
 
-        // Tabs
         const tabs = $("tuiqiao-tabs");
         tabs.innerHTML = data.tuiqiaoModes.map((m) => `
           <button
@@ -1363,7 +1204,6 @@
         });
 
         $("tuiqiao-track-note").textContent = mode.trackLabel;
-
         $("tuiqiao-body").innerHTML = `
           <div class="tuiqiao-left">
             <h4>${esc(mode.title)}</h4>
@@ -1372,7 +1212,6 @@
               ${mode.points.map((p) => `<li><b>${esc(p.key)}</b>${esc(p.desc)}</li>`).join("")}
             </ul>
           </div>
-
           <div class="dark-prompt-box">
             <span class="prompt-kicker-dark">直接发给 AI</span>
             <p class="dark-prompt-quote">「${esc(mode.primaryPrompt)}」</p>
@@ -1396,7 +1235,7 @@
         });
       });
 
-      // Pillars 2 & 3: PaperFigure & PPTLab
+      // Pillars 2 & 3
       $("visual-pillars").innerHTML = data.visualPillars.map((p) => `
         <article id="${esc(p.id)}" class="pillar-card">
           <div class="pillar-head-row">
@@ -1426,7 +1265,218 @@
         btn.addEventListener("click", () => copyText(btn.dataset.copy, "口令"));
       });
 
-      // Apple-style Logic Modal Sheet
+      // 4 Native SVG Flowcharts for Logic Modal Sheets
+      function buildModalSvg(id) {
+        const defs = `
+          <defs>
+            <marker id="m-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#94a3b8"/></marker>
+            <marker id="m-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#0071e3"/></marker>
+            <marker id="m-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#0b847a"/></marker>
+            <marker id="m-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9 z" fill="#b26100"/></marker>
+          </defs>`;
+
+        if (id === "tuiqiao") {
+          return `
+            <svg class="modal-svg" viewBox="0 0 740 330" role="img" aria-label="Tuiqiao 研究轨、研文桥、论文轨与本子独立流程图">
+              ${defs}
+              <!-- Research Track Band -->
+              <rect class="ms-band" x="8" y="8" width="724" height="96" rx="14" />
+              <text class="ms-label" x="24" y="28">研究轨（允许推翻试错与止损）</text>
+              <path class="ms-arrow ms-dashed" d="M 480 42 Q 395 16 310 42" marker-end="url(#m-arr)" />
+              <text class="ms-edge-txt" x="395" y="24" text-anchor="middle">排障止损 / 换路线</text>
+
+              <rect class="ms-node" x="24" y="42" width="144" height="48" rx="10" />
+              <text class="ms-title" x="38" y="62">R1 调研定界</text>
+              <text class="ms-sub" x="38" y="80">6 项尺子看赛道</text>
+              <path class="ms-arrow" d="M 168 66 L 196 66" marker-end="url(#m-arr)" />
+
+              <rect class="ms-node" x="202" y="42" width="144" height="48" rx="10" />
+              <text class="ms-title" x="216" y="62">R2 快试底座</text>
+              <text class="ms-sub" x="216" y="80">先打通最小闭环</text>
+              <path class="ms-arrow" d="M 346 66 L 374 66" marker-end="url(#m-arr)" />
+
+              <rect class="ms-node" x="380" y="42" width="148" height="48" rx="10" />
+              <text class="ms-title" x="394" y="62">R3 孵化与排障</text>
+              <text class="ms-sub" x="394" y="80">四路孵化四维查因</text>
+              <path class="ms-arrow" d="M 528 66 L 556 66" marker-end="url(#m-arr)" />
+
+              <rect class="ms-node-accent" x="562" y="42" width="154" height="48" rx="10" />
+              <text class="ms-title-white" x="576" y="62">R4 冻结真数</text>
+              <text class="ms-sub-white" x="576" y="80">独立验收后晋级</text>
+
+              <!-- Bridge Band & Cross-Track Arrows -->
+              <rect class="ms-band-blue" x="128" y="122" width="484" height="44" rx="12" />
+              <text class="ms-label ms-label-blue" x="370" y="141" text-anchor="middle">⇄ 研文桥 · 唯一通信口（10 行只读看板）</text>
+              <text class="ms-sub" x="370" y="158" text-anchor="middle">两轨永不互相改文件，只靠桥自动对账防漏数</text>
+
+              <!-- Downward: Frozen Truth / Reversal -> Paper -->
+              <path class="ms-arrow-blue" d="M 639 90 L 639 144 L 616 144" marker-end="url(#m-blue)" />
+              <path class="ms-arrow-blue" d="M 454 166 L 454 196" marker-end="url(#m-blue)" />
+              <text class="ms-edge-txt ms-edge-blue" x="464" y="185">冻结真数 / 反转亮灯</text>
+
+              <!-- Upward: Paper R-Demand -> Research -->
+              <path class="ms-arrow-blue ms-dashed" d="M 274 196 L 274 168" marker-end="url(#m-blue)" />
+              <path class="ms-arrow-blue ms-dashed" d="M 274 122 L 274 94" marker-end="url(#m-blue)" />
+              <text class="ms-edge-txt ms-edge-blue" x="168" y="185">反向补实验需求</text>
+
+              <!-- Paper Track Band -->
+              <rect class="ms-band" x="8" y="198" width="724" height="72" rx="14" />
+              <text class="ms-label" x="24" y="216">论文轨（线性收敛、口径统一）</text>
+
+              <rect class="ms-node" x="24" y="224" width="144" height="36" rx="9" />
+              <text class="ms-title" x="96" y="246" text-anchor="middle">模拟稿先打通</text>
+              <path class="ms-arrow" d="M 168 242 L 196 242" marker-end="url(#m-arr)" />
+
+              <rect class="ms-node" x="202" y="224" width="144" height="36" rx="9" />
+              <text class="ms-title" x="274" y="246" text-anchor="middle">提补实验需求</text>
+              <path class="ms-arrow" d="M 346 242 L 374 242" marker-end="url(#m-arr)" />
+
+              <rect class="ms-node" x="380" y="224" width="148" height="36" rx="9" />
+              <text class="ms-title" x="454" y="246" text-anchor="middle">真数核销 + 验 PDF</text>
+              <path class="ms-arrow" d="M 528 242 L 556 242" marker-end="url(#m-arr)" />
+
+              <rect class="ms-node-accent" x="562" y="224" width="154" height="36" rx="9" />
+              <text class="ms-title-white" x="639" y="246" text-anchor="middle">投稿 / Rebuttal</text>
+
+              <!-- Independent Grant Track -->
+              <rect class="ms-band" x="8" y="282" width="724" height="40" rx="11" />
+              <text class="ms-label" x="24" y="306">基金本子（独立线）</text>
+              <text class="ms-title" x="170" y="306">拆解指南</text>
+              <path class="ms-arrow" d="M 232 302 L 266 302" marker-end="url(#m-arr)" />
+              <text class="ms-title" x="276" y="306">立意与技术路线</text>
+              <path class="ms-arrow" d="M 380 302 L 414 302" marker-end="url(#m-arr)" />
+              <text class="ms-title" x="424" y="306">预算与进度联动</text>
+              <path class="ms-arrow" d="M 528 302 L 562 302" marker-end="url(#m-arr)" />
+              <text class="ms-title" x="572" y="306">多轮审改定稿</text>
+            </svg>`;
+        }
+
+        if (id === "figure") {
+          return `
+            <svg class="modal-svg" viewBox="0 0 740 206" role="img" aria-label="PaperFigure 出图与验收流程图">
+              ${defs}
+              <rect class="ms-band" x="8" y="8" width="724" height="126" rx="14" />
+              <text class="ms-label ms-label-teal" x="24" y="28">确定性出图流程（先定结论，再选样板，最后用代码护栏生成）</text>
+
+              <rect class="ms-node" x="24" y="44" width="118" height="52" rx="10" />
+              <text class="ms-title" x="36" y="65">原始数据/草图</text>
+              <text class="ms-sub" x="36" y="83">明确要证什么</text>
+              <path class="ms-arrow" d="M 142 70 L 166 70" marker-end="url(#m-arr)" />
+
+              <rect class="ms-node" x="172" y="44" width="122" height="52" rx="10" />
+              <text class="ms-title" x="184" y="65">查顶会拆解卡</text>
+              <text class="ms-sub" x="184" y="83">按关系选图型</text>
+              <path class="ms-arrow" d="M 294 70 L 318 70" marker-end="url(#m-arr)" />
+
+              <rect class="ms-node" x="324" y="44" width="124" height="52" rx="10" />
+              <text class="ms-title" x="336" y="65">14 套护栏模板</text>
+              <text class="ms-sub" x="336" y="83">防重叠控字号</text>
+              <path class="ms-arrow" d="M 448 70 L 472 70" marker-end="url(#m-arr)" />
+
+              <rect class="ms-node" x="478" y="44" width="108" height="52" rx="10" />
+              <text class="ms-title" x="490" y="65">实尺寸验收</text>
+              <text class="ms-sub" x="490" y="83">核留白与可读</text>
+              <path class="ms-arrow-teal" d="M 586 70 L 610 70" marker-end="url(#m-teal)" />
+
+              <rect class="ms-node-teal" x="616" y="44" width="102" height="52" rx="10" />
+              <text class="ms-title-white" x="628" y="65">发表级交付</text>
+              <text class="ms-sub-white" x="628" y="83">矢量图/源码</text>
+
+              <!-- Feedback loop -->
+              <path class="ms-arrow-teal ms-dashed" d="M 532 96 L 532 116 L 386 116 L 386 100" marker-end="url(#m-teal)" />
+              <text class="ms-edge-txt ms-edge-teal" x="459" y="128" text-anchor="middle">字号或遮挡不达标即微调</text>
+
+              <!-- Split note -->
+              <rect class="ms-band-teal" x="8" y="146" width="724" height="50" rx="12" />
+              <text class="ms-label ms-label-teal" x="24" y="168">正文图 × 附录表分工</text>
+              <text class="ms-sub" x="24" y="186">正文优先放高信息密度统计图讲清趋势与权衡；全量多维对比数字收进附录详表，各司其职不挤版。</text>
+            </svg>`;
+        }
+
+        if (id === "ppt") {
+          return `
+            <svg class="modal-svg" viewBox="0 0 740 218" role="img" aria-label="PPTLab 双入口可编辑幻灯片与渲染质检流程图">
+              ${defs}
+              <rect class="ms-band" x="8" y="8" width="724" height="202" rx="14" />
+              <text class="ms-label" x="24" y="28">双入口汇聚为对象级可编辑 PPTX，经渲染反查通过后交付</text>
+
+              <!-- Branch 1: From scratch -->
+              <rect class="ms-node" x="24" y="44" width="150" height="48" rx="10" />
+              <text class="ms-title" x="38" y="64">论文 / 汇报提纲</text>
+              <text class="ms-sub" x="38" y="82">先定故事线与节奏</text>
+              <path class="ms-arrow" d="M 174 68 C 206 68, 206 96, 232 96" marker-end="url(#m-arr)" />
+
+              <!-- Branch 2: Rebuild screenshots -->
+              <rect class="ms-node" x="24" y="114" width="150" height="48" rx="10" />
+              <text class="ms-title" x="38" y="134">旧截图 / PDF</text>
+              <text class="ms-sub" x="38" y="152">拆解版式对象重建</text>
+              <path class="ms-arrow" d="M 174 138 C 206 138, 206 112, 232 112" marker-end="url(#m-arr)" />
+
+              <!-- Center merged node -->
+              <rect class="ms-node-white" x="238" y="74" width="156" height="60" rx="12" />
+              <text class="ms-title" x="252" y="99">对象级可编辑 PPTX</text>
+              <text class="ms-sub" x="252" y="119">保留演讲备注随时改</text>
+              <path class="ms-arrow" d="M 394 104 L 422 104" marker-end="url(#m-arr)" />
+
+              <!-- QA check -->
+              <rect class="ms-node-white" x="428" y="74" width="144" height="60" rx="12" />
+              <text class="ms-title" x="442" y="99">自动渲染 QA</text>
+              <text class="ms-sub" x="442" y="119">查溢出、留白与孤字</text>
+              <path class="ms-arrow-amber" d="M 572 104 L 600 104" marker-end="url(#m-amber)" />
+
+              <!-- Final delivery -->
+              <rect class="ms-node-amber" x="606" y="74" width="110" height="60" rx="12" />
+              <text class="ms-title-white" x="620" y="99">定稿交付</text>
+              <text class="ms-sub-white" x="620" y="119">附改稿结构对比</text>
+
+              <!-- Feedback loop -->
+              <path class="ms-arrow-amber ms-dashed" d="M 500 134 L 500 176 L 316 176 L 316 138" marker-end="url(#m-amber)" />
+              <text class="ms-edge-txt ms-edge-amber" x="408" y="194" text-anchor="middle">发现溢出或孤字即打回重排</text>
+            </svg>`;
+        }
+
+        // base
+        return `
+          <svg class="modal-svg" viewBox="0 0 740 232" role="img" aria-label="AgentProfile 与 ExperienceHub 团队复利飞轮与双层隔离图">
+            ${defs}
+            <rect class="ms-band" x="8" y="8" width="724" height="142" rx="14" />
+            <text class="ms-label ms-label-teal" x="24" y="28">团队经验复利飞轮（越用越强，绝不覆盖本地草稿）</text>
+
+            <rect class="ms-node-white" x="24" y="44" width="146" height="50" rx="10" />
+            <text class="ms-title" x="38" y="65">1. 一句同步更新</text>
+            <text class="ms-sub" x="38" y="83">安全快进拉取全仓</text>
+            <path class="ms-arrow-teal" d="M 170 69 L 198 69" marker-end="url(#m-teal)" />
+
+            <rect class="ms-node-white" x="204" y="44" width="146" height="50" rx="10" />
+            <text class="ms-title" x="218" y="65">2. 课题实战验证</text>
+            <text class="ms-sub" x="218" y="83">跑出有证据的新规律</text>
+            <path class="ms-arrow-teal" d="M 350 69 L 378 69" marker-end="url(#m-teal)" />
+
+            <rect class="ms-node-white" x="384" y="44" width="152" height="50" rx="10" />
+            <text class="ms-title" x="398" y="65">3. 脱敏走 Fork 提 PR</text>
+            <text class="ms-sub" x="398" y="83">严禁直推团队主仓</text>
+            <path class="ms-arrow-teal" d="M 536 69 L 564 69" marker-end="url(#m-teal)" />
+
+            <rect class="ms-node-teal" x="570" y="44" width="146" height="50" rx="10" />
+            <text class="ms-title-white" x="584" y="65">4. 审合发版共享</text>
+            <text class="ms-sub-white" x="584" y="83">新版本自动通知全队</text>
+
+            <!-- Closed loop return arrow -->
+            <path class="ms-arrow-teal ms-dashed" d="M 643 94 L 643 124 L 97 124 L 97 98" marker-end="url(#m-teal)" />
+            <text class="ms-edge-txt ms-edge-teal" x="370" y="140" text-anchor="middle">全队下次开口自动避开同一个坑</text>
+
+            <!-- Shared vs Private Boundary -->
+            <rect class="ms-band-teal" x="8" y="162" width="352" height="60" rx="12" />
+            <text class="ms-label ms-label-teal" x="24" y="184">团队共用层（共享仓库）</text>
+            <text class="ms-sub" x="24" y="204">跨项目通用方法、工作流模板、脚本与公共规则</text>
+
+            <rect class="ms-band" x="380" y="162" width="352" height="60" rx="12" />
+            <text class="ms-label" x="396" y="184">个人私有层（仅留本机 / 私有覆盖）</text>
+            <text class="ms-sub" x="396" y="204">未发表课题细节、个人习惯、机器路径与禁用词表</text>
+          </svg>`;
+      }
+
+      // Apple Logic Modal Sheet
       const modalBackdrop = $("logic-modal");
       const modalSheet = $("modal-sheet");
       const modalTabs = $("modal-tabs");
@@ -1445,51 +1495,37 @@
         }).join("");
 
         modalTabs.querySelectorAll("[data-modal-tab]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            openLogicModal(btn.dataset.modalTab, true);
-          });
+          btn.addEventListener("click", () => openLogicModal(btn.dataset.modalTab, true));
         });
-
-        const flowsHtml = item.flows.map((f) => {
-          if (f.type === "bridge") {
-            return `
-              <div class="flow-bridge">
-                <b>${esc(f.title)}</b>
-                <span>${esc(f.desc)}</span>
-              </div>
-            `;
-          }
-          if (f.type === "note") {
-            return `
-              <div class="flow-note">
-                <b>${esc(f.title)}</b>
-                <span>${esc(f.desc)}</span>
-              </div>
-            `;
-          }
-          const colsClass = f.steps.length === 3 ? "cols-3" : "";
-          return `
-            <div class="flow-block">
-              <div class="flow-block-label">${esc(f.label)}</div>
-              <div class="flow-steps ${colsClass}">
-                ${f.steps.map((st) => `
-                  <div class="flow-step">
-                    <b>${esc(st.title)}</b>
-                    <span>${esc(st.desc)}</span>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-          `;
-        }).join("");
 
         modalBody.innerHTML = `
           <div class="modal-head">
             <span class="modal-kicker ${esc(item.tone)}">${esc(item.kicker)}</span>
             <h3 id="modal-title">${esc(item.headline)}</h3>
-            <p class="modal-principle">${esc(item.principle)}</p>
           </div>
-          <div class="flow-stack">${flowsHtml}</div>
+
+          <div class="contrast-row">
+            <div class="contrast-card contrast-before">
+              <span class="contrast-tag">以前痛点</span>
+              <p>${esc(item.before)}</p>
+            </div>
+            <div class="contrast-card contrast-after">
+              <span class="contrast-tag">现在机制</span>
+              <p>${esc(item.after)}</p>
+            </div>
+          </div>
+
+          <div class="modal-svg-wrap">${buildModalSvg(id)}</div>
+
+          <div class="modal-mobile-flows">
+            ${item.mobileFlows.map((mf) => `
+              <div class="mm-block">
+                <b>${esc(mf.label)}</b>
+                <span>${esc(mf.chain)}</span>
+              </div>
+            `).join("")}
+          </div>
+
           <div class="guardrail-grid">
             ${item.guardrails.map((g) => `
               <div class="guardrail-box">
@@ -1499,6 +1535,7 @@
               </div>
             `).join("")}
           </div>
+
           <div class="modal-footer">
             <button class="btn-apple-sm" type="button" id="modal-cta-copy">${esc(item.ctaLabel)}</button>
             <span class="modal-share-hint">此视图支持带 #logic=${esc(id)} 链接直达</span>
@@ -1625,6 +1662,7 @@
         });
       });
 
+      renderTopoDemo();
       renderTuiqiao();
       renderReleaseFilters();
       renderReleases();

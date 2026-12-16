@@ -23,6 +23,54 @@ window.TUTSTUDIO_DATA = {
     { name: "PPTLab", version: "v1.0.0", role: "学术汇报" }
   ],
 
+  topoDemos: [
+    {
+      id: "all",
+      label: "全景关系",
+      outTitle: "成品交付",
+      outSub: "稿件 / 图 / PPT",
+      input: "任意科研任务",
+      process: "AgentProfile 按需调度三大板块，ExperienceHub 全程注入方法并承接回流",
+      output: "高质量交付 + 团队复利"
+    },
+    {
+      id: "tuiqiao",
+      label: "演示：科研与写稿",
+      outTitle: "终稿交付",
+      outSub: "真数论文 / 本子",
+      input: "课题想法或实验数据",
+      process: "AgentProfile 唤醒 ExperienceHub 调研审稿经验 + Tuiqiao 双轨/本子流程",
+      output: "通过 24 问红队与 PDF 验真的定稿"
+    },
+    {
+      id: "figure",
+      label: "演示：画科研图",
+      outTitle: "顶会图表",
+      outSub: "矢量图 / 实验表",
+      input: "原始实验数据或草图",
+      process: "AgentProfile 唤醒 ExperienceHub 绘图原则 + PaperFigure 顶会模板",
+      output: "无遮挡、字号统一的发表级矢量图"
+    },
+    {
+      id: "ppt",
+      label: "演示：做 PPT",
+      outTitle: "可编辑 PPTX",
+      outSub: "渲染质检通过",
+      input: "论文终稿或旧汇报截图",
+      process: "AgentProfile 唤醒 ExperienceHub 留白原则 + PPTLab 7 命令引擎",
+      output: "清爽对象级可编辑学术演示文稿"
+    },
+    {
+      id: "feedback",
+      label: "演示：回流经验",
+      outTitle: "沉淀新规律",
+      outSub: "脱敏提 PR 回流",
+      input: "实战验证过的通用踩坑解药",
+      process: "脱敏走个人 Fork 提 PR 合入 ExperienceHub，发版后由 AgentProfile 同步",
+      output: "全队下次开口自动避开同一个坑"
+    }
+  ],
+
   tuiqiaoModes: [
     {
       id: "research",
@@ -108,40 +156,13 @@ window.TUTSTUDIO_DATA = {
       kicker: "板块一 · Tuiqiao 背后逻辑",
       tone: "blue",
       headline: "探索和写作彻底隔离，靠桥对账。",
-      principle: "做研究天生要试错和推翻，写论文天生要收敛和统一；两件事分窗口独立记账，中间只走一座「研文桥」，就不会越写越乱。",
-      flows: [
-        {
-          label: "研究轨（允许推翻、试错与止损）",
-          steps: [
-            { title: "R1 调研定界", desc: "6 项尺子看清赛道" },
-            { title: "R2 搭快试底座", desc: "先打通最小闭环" },
-            { title: "R3 孵化排障", desc: "四路孵化与四维查因" },
-            { title: "R4 冻结真数", desc: "独立验收后才晋级" }
-          ]
-        },
-        {
-          type: "bridge",
-          title: "⇄ 研文桥（两轨之间唯一通信口）",
-          desc: "只传递进度、冻结真数、反转警报与反向实验需求；10 行只读看板随时对账，两轨永不互相改文件。"
-        },
-        {
-          label: "论文轨（线性收敛、口径统一）",
-          steps: [
-            { title: "立意与模拟预演", desc: "先跑通终稿架子" },
-            { title: "真数替换核销", desc: "双向自动查漏数" },
-            { title: "24 问红队终审", desc: "主稿 PDF 四向验真" },
-            { title: "投稿与 Rebuttal", desc: "逐条回应跨章联动" }
-          ]
-        },
-        {
-          label: "基金本子（独立申请书流程 · 不占双轨）",
-          steps: [
-            { title: "拆指南要点", desc: "先对齐评审关注点" },
-            { title: "立意与路线", desc: "逐栏写科学问题" },
-            { title: "预算与甘特图", desc: "口径进度前后一致" },
-            { title: "多轮审改定稿", desc: "查断层与文献格式" }
-          ]
-        }
+      before: "实验一改论文全乱，手动换数容易漏改或误交旧稿。",
+      after: "研究与论文分窗口记账，研文桥自动亮灯查漏，投稿前四向验真。",
+      mobileFlows: [
+        { label: "研究轨（允许试错）", chain: "课题输入 → R1 6项定界 → R2 快试底座 → R3 孵化排障 → R4 冻结真数" },
+        { label: "⇄ 研文桥（唯一通信口）", chain: "向下传「冻结真数 / 反转警报」 · 向上传「反向补实验需求」" },
+        { label: "论文轨（稳步收敛）", chain: "模拟稿打通 → 真数替换核销 → 24问 + PDF验真 → 投稿 / Rebuttal" },
+        { label: "基金本子（独立线）", chain: "指南拆解 → 立意与路线 → 预算与甘特图 → 审改定稿" }
       ],
       guardrails: [
         { title: "防旧稿与单页图混过", desc: "投稿前强制四向绑定主稿 PDF 的路径、哈希、总页数与提交版本。" },
@@ -156,26 +177,15 @@ window.TUTSTUDIO_DATA = {
       kicker: "板块二 · PaperFigure 背后逻辑",
       tone: "teal",
       headline: "先定图意，再对照顶会样板确定性出图。",
-      principle: "好科研图不是靠反复手调颜色碰出来的——先明确图要证明什么关系，再选对应顶会图型，最后套带护栏的代码模板一次成型。",
-      flows: [
-        {
-          label: "出图四步法",
-          steps: [
-            { title: "1. 定图意与关系", desc: "分清趋势/对比/权衡" },
-            { title: "2. 查顶会拆解卡", desc: "浏览参考原图选型" },
-            { title: "3. 套 14 套模板", desc: "自带排版防遮挡护栏" },
-            { title: "4. 实尺寸验收", desc: "核字号配色与留白" }
-          ]
-        },
-        {
-          type: "note",
-          title: "正文统计图 × 附录实验表分工",
-          desc: "正文优先用高信息密度统计图讲清趋势与帕累托权衡，全量多维数字收进附录详表，避免正文挤成数字墙。"
-        }
+      before: "盲调配色反复改布局，文字遮挡重叠、正文挤成数字墙。",
+      after: "按数据关系选顶会图型，直接套 14 套护栏代码模板，实尺寸一次验收。",
+      mobileFlows: [
+        { label: "出图闭环", chain: "原始数据/草图 → 定图意选顶会图型 → 套 14 套护栏模板 → 实尺寸核字号遮挡（不达标打回） → 发表级矢量图" },
+        { label: "图表分工", chain: "正文用高密度统计图讲趋势权衡 · 附录用详表承接全量数字" }
       ],
       guardrails: [
         { title: "防盲目凑图与文字重叠", desc: "14 套 LaTeX / Matplotlib 模板内置字号层级、图例避让与边距约束。" },
-        { title: "防网盘大文件拖慢仓库", desc: "索引和代码模板全离线可用；253 份参考原图按需同步到本地浏览器筛选。" }
+        { title: "防大体积参考图拖慢仓库", desc: "索引和代码模板全离线可用；253 份参考原图按需同步到本地筛选。" }
       ],
       ctaLabel: "复制「选图型与模板」口令",
       ctaPrompt: "我想画消融与权衡对比图，帮我查 PaperFigure 选模板"
@@ -186,25 +196,12 @@ window.TUTSTUDIO_DATA = {
       kicker: "板块三 · PPTLab 背后逻辑",
       tone: "amber",
       headline: "先讲清故事，再用渲染结果反查版式。",
-      principle: "不把整页做成无法修改的死图——先定演讲故事线，再用结构化脚本生成对象级可编辑 PPTX，并渲染成图逐页查溢出和孤字。",
-      flows: [
-        {
-          label: "从论文或提纲新做汇报",
-          steps: [
-            { title: "1. 定故事主线", desc: "按汇报时长排节奏" },
-            { title: "2. 脚本建可编辑页", desc: "对象级元素随时改" },
-            { title: "3. 渲染查溢出", desc: "自动转图核留白孤字" },
-            { title: "4. 结构比对交付", desc: "改稿前后一目了然" }
-          ]
-        },
-        {
-          label: "旧截图与 PDF 翻新",
-          steps: [
-            { title: "输入旧截图/PDF", desc: "支持扫描稿与图片页" },
-            { title: "拆解版式对象", desc: "还原文字图表与层级" },
-            { title: "输出可编辑 PPTX", desc: "完整保留演讲备注" }
-          ]
-        }
+      before: "整页堆字像贴论文，或者 AI 直接出死图后期完全改不动。",
+      after: "新做与旧图翻新双入口生成对象级 PPTX，自动渲染转图反查溢出孤字。",
+      mobileFlows: [
+        { label: "新做汇报入口", chain: "论文 / 提纲 → 定故事主线 → 脚本生成对象级 PPTX" },
+        { label: "旧图翻新入口", chain: "截图 / PDF / 扫描稿 → 对象级拆解重建 → 保留备注" },
+        { label: "质检闭环", chain: "自动渲染查溢出孤字（不通过打回重排） → 改稿结构比对交付" }
       ],
       guardrails: [
         { title: "防整页堆字与视觉拥挤", desc: "每页围绕单一核心结论排布，留出呼吸白边并严控末行孤字。" },
@@ -219,26 +216,15 @@ window.TUTSTUDIO_DATA = {
       kicker: "统一底座 · AgentProfile × ExperienceHub 背后逻辑",
       tone: "slate",
       headline: "共用层与个人层隔离，好经验滚雪球回流。",
-      principle: "规则与技能由 AgentProfile 统一装配，踩过的坑由 ExperienceHub 长期沉淀；个人隐私留在本地层，脱敏通法回流给全队。",
-      flows: [
-        {
-          label: "团队经验复利飞轮",
-          steps: [
-            { title: "1. 一句同步更新", desc: "安全快进拉取全仓" },
-            { title: "2. 课题实战验证", desc: "跑出有证据的新规律" },
-            { title: "3. 脱敏走 Fork 提 PR", desc: "严禁直推主仓" },
-            { title: "4. 审合发版共享", desc: "全队下次自动避坑" }
-          ]
-        },
-        {
-          type: "note",
-          title: "共用层 × 个人层严格分离",
-          desc: "跨项目可复用的方法、模板和规则进入团队共用层；未发表课题细节、个人习惯和机器配置永远留在个人层，互不污染。"
-        }
+      before: "踩过的坑烂在个人电脑，拉更新怕冲掉草稿，传经验又怕泄隐私。",
+      after: "安全快进同步零覆盖，实战新规律脱敏提 PR 回流，全队下次自动避坑。",
+      mobileFlows: [
+        { label: "团队复利飞轮", chain: "1. 一句同步更新 → 2. 课题实战验证 → 3. 脱敏走 Fork 提 PR → 4. 审核发版 → 回到全队同步" },
+        { label: "双层边界隔离", chain: "团队共用层（通法/规则/模板） ∥ 个人私有层（未发表课题/偏好/机器配置）" }
       ],
       guardrails: [
-        { title: "防同步冲掉本地草稿", desc: "一键同步仅做安全快进（fast-forward），有未提交本地改动时绝不强行覆盖。" },
-        { title: "防私有信息意外外泄", desc: "回流经验前先过禁用词与脱敏审核，并区分开发者提 PR 与维护者合并权限。" }
+        { title: "防同步冲掉本地草稿", desc: "一键同步仅做安全快进（fast-forward），有未提交本地改动绝不强覆盖。" },
+        { title: "防私有信息意外外泄", desc: "回流经验前先过禁用词与脱敏审核，严格区分提 PR 与合并权限。" }
       ],
       ctaLabel: "复制「同步团队更新」口令",
       ctaPrompt: "帮我同步团队更新"
