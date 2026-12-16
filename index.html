@@ -10,6 +10,7 @@
       --bg-alt: #f5f5f7;
       --bg-dark: #1d1d1f;
       --surface-dark: #2c2c2e;
+      --surface-dark-hover: #3a3a3c;
       --ink: #1d1d1f;
       --ink-secondary: #6e6e73;
       --ink-muted: #86868b;
@@ -17,7 +18,7 @@
       --line-dark: rgba(255, 255, 255, 0.14);
       --blue: #0071e3;
       --blue-hover: #0077ed;
-      --blue-soft: rgba(0, 113, 227, 0.09);
+      --blue-light: #66b2ff;
       --teal: #0b847a;
       --amber: #b26100;
       --radius-xl: 28px;
@@ -43,7 +44,7 @@
     a:hover { text-decoration: underline; }
     button { font-family: inherit; }
 
-    /* Apple-style translucent 48px Global Nav */
+    /* Translucent Apple Global Nav */
     .topbar {
       position: sticky;
       top: 0;
@@ -75,7 +76,6 @@
       align-items: center;
       gap: 28px;
       font-size: 12.5px;
-      color: var(--ink-secondary);
     }
     .nav-links a { color: var(--ink-secondary); transition: color 0.15s ease; }
     .nav-links a:hover { color: var(--ink); text-decoration: none; }
@@ -92,22 +92,18 @@
     }
     .nav-cta:hover { background: var(--blue-hover); }
 
-    /* Shared Layout */
+    /* Shared Band & Headers */
     .container {
       max-width: var(--max-w);
       margin: 0 auto;
       padding: 0 24px;
     }
-    .band {
-      padding: 88px 0;
-    }
-    .band-alt {
-      background: var(--bg-alt);
-    }
+    .band { padding: 88px 0; }
+    .band-alt { background: var(--bg-alt); }
     .section-header {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 48px;
+      max-width: 660px;
+      margin: 0 auto 44px;
     }
     .section-title {
       margin: 0;
@@ -121,12 +117,11 @@
       margin: 14px 0 0;
       font-size: clamp(16px, 2vw, 19px);
       color: var(--ink-secondary);
-      font-weight: 400;
       line-height: 1.5;
       text-wrap: balance;
     }
 
-    /* Act 1: Apple Hero */
+    /* Act 1: Hero */
     .hero {
       padding: 96px 0 72px;
       text-align: center;
@@ -161,6 +156,7 @@
       color: var(--ink-secondary);
       max-width: 580px;
       line-height: 1.5;
+      text-wrap: balance;
     }
     .hero-actions {
       display: flex;
@@ -189,13 +185,7 @@
       font-size: 16px;
       font-weight: 500;
       color: var(--blue);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
     }
-    .link-apple:hover { text-decoration: underline; }
-
-    /* Quiet Version Bar under Hero */
     .version-bar {
       display: flex;
       flex-wrap: wrap;
@@ -204,8 +194,6 @@
       gap: 8px 20px;
       padding-top: 26px;
       border-top: 1px solid var(--line);
-      font-size: 12.5px;
-      color: var(--ink-muted);
     }
     .ver-link {
       background: none;
@@ -219,290 +207,286 @@
       gap: 5px;
       transition: color 0.15s ease;
     }
-    .ver-link:hover { color: var(--blue); }
     .ver-link b { font-weight: 600; color: var(--ink); }
-    .ver-link:hover b { color: var(--blue); }
+    .ver-link:hover, .ver-link:hover b { color: var(--blue); }
     .ver-num {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11.5px;
       color: var(--ink-muted);
     }
 
-    /* Act 2: Architecture Bento (Simple 3-Step Visual + Dark Dual-Track Highlight) */
-    .arch-card {
+    /* Act 2: Overview (1 Unified Base + 3 Independent Pillars) */
+    .overview-panel {
       background: #ffffff;
       border-radius: var(--radius-xl);
-      padding: 40px 36px;
-      display: grid;
-      grid-template-columns: 165px 32px 195px 32px 1fr;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-    .arch-col {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .arch-kicker {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-    .arch-kicker.blue { color: var(--blue); }
-    .arch-kicker.teal { color: var(--teal); }
-    .arch-kicker.amber { color: var(--amber); }
-    .arch-col h3 {
-      margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-    .arch-col p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-    }
-    .arch-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #b0b0b8;
-    }
-    .arch-arrow svg { width: 22px; height: 22px; }
-    .arch-split {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-    .arch-tile {
-      background: var(--bg-alt);
-      border-radius: var(--radius-lg);
-      padding: 20px 22px;
-    }
-    .arch-tile h4 {
-      margin: 4px 0 4px;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-    .arch-tile p {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--ink-secondary);
-    }
-
-    /* Iconic Apple Dark Highlight Card: Dual-Track Core Idea */
-    .dark-card {
-      background: var(--bg-dark);
-      color: #f5f5f7;
-      border-radius: var(--radius-xl);
-      padding: 44px 40px;
-    }
-    .dark-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 30px;
-    }
-    .dark-head h3 {
-      margin: 0;
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-    }
-    .dark-head p {
-      margin: 0;
-      font-size: 15px;
-      color: #a1a1a6;
-      max-width: 440px;
-      line-height: 1.55;
-    }
-    .loop-strip {
-      display: grid;
-      grid-template-columns: 1fr 176px 1fr;
-      gap: 16px;
-      align-items: stretch;
-    }
-    .loop-btn {
-      background: var(--surface-dark);
-      border: 1px solid transparent;
-      border-radius: var(--radius-lg);
-      padding: 22px 22px;
-      color: #f5f5f7;
-      text-align: left;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-    }
-    .loop-btn:hover {
-      background: #3a3a3c;
-      border-color: rgba(255, 255, 255, 0.22);
-      transform: translateY(-2px);
-    }
-    .loop-num {
-      font-size: 12px;
-      font-weight: 600;
-      color: #86868b;
-    }
-    .loop-btn b {
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: -0.015em;
-    }
-    .loop-btn span {
-      font-size: 13.5px;
-      color: #a1a1a6;
-      line-height: 1.5;
-    }
-    .loop-bridge {
-      background: rgba(0, 113, 227, 0.2);
-      border: 1px solid rgba(79, 163, 255, 0.36);
-      border-radius: var(--radius-lg);
-      padding: 18px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 5px;
-    }
-    .loop-bridge b { font-size: 15px; color: #66b2ff; }
-    .loop-bridge span { font-size: 12px; color: #c7d9ec; line-height: 1.45; }
-    .dark-footnote {
-      margin: 24px 0 0;
-      padding-top: 18px;
-      border-top: 1px solid var(--line-dark);
-      font-size: 13px;
-      color: #a1a1a6;
-      line-height: 1.6;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 20px;
-    }
-    .dark-footnote b { color: #f5f5f7; font-weight: 500; }
-
-    /* Act 3: Apple Segmented Control + Focused Spotlight Bento */
-    .segment-wrap {
-      display: flex;
-      justify-content: center;
-      margin-bottom: 32px;
-    }
-    .segment-bar {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 4px;
-      background: var(--bg-alt);
-      padding: 5px;
-      border-radius: var(--radius-pill);
-    }
-    .seg-btn {
-      border: 0;
-      background: transparent;
-      color: var(--ink-secondary);
-      font-size: 14px;
-      font-weight: 500;
-      padding: 9px 18px;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-    .seg-btn:hover { color: var(--ink); }
-    .seg-btn.active {
-      background: #ffffff;
-      color: var(--ink);
-      font-weight: 600;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-    }
-
-    .spotlight {
-      background: var(--bg-alt);
-      border-radius: var(--radius-xl);
-      padding: 44px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: center;
-    }
-    .spot-tag {
-      display: inline-block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--blue);
-      margin-bottom: 10px;
-    }
-    .spot-left h3 {
-      margin: 0 0 12px;
-      font-size: clamp(24px, 3vw, 32px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      text-wrap: balance;
-    }
-    .spot-summary {
-      margin: 0 0 26px;
-      font-size: 16px;
-      color: var(--ink-secondary);
-      line-height: 1.55;
-    }
-    .spot-points {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .spot-points li {
-      font-size: 14.5px;
-      color: var(--ink-secondary);
-      line-height: 1.5;
-      padding-left: 14px;
-      border-left: 2px solid rgba(0, 113, 227, 0.35);
-    }
-    .spot-points b {
-      color: var(--ink);
-      font-weight: 600;
-      margin-right: 6px;
-    }
-
-    .prompt-card {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.05);
+      padding: 36px;
       display: flex;
       flex-direction: column;
       gap: 18px;
     }
-    .prompt-kicker {
+    .overview-label {
       font-size: 12px;
       font-weight: 600;
       color: var(--ink-muted);
       letter-spacing: 0.02em;
     }
-    .prompt-quote {
-      margin: 0;
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.45;
-      letter-spacing: -0.015em;
-      color: var(--ink);
+    .pillar-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
-    .prompt-actions {
+    .pillar-nav-tile {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      color: var(--ink);
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .pillar-nav-tile:hover {
+      transform: translateY(-2px);
+      background: #ececf0;
+      text-decoration: none;
+    }
+    .kicker-blue { color: var(--blue); }
+    .kicker-teal { color: var(--teal); }
+    .kicker-amber { color: var(--amber); }
+    .tile-kicker {
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .pillar-nav-tile h3 {
+      margin: 2px 0 0;
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .pillar-nav-tile p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-secondary);
+      flex: 1;
+    }
+    .tile-jump {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--blue);
+    }
+
+    .support-arrow {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 2px 0;
+    }
+
+    .base-strip {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      padding: 22px 26px;
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .base-divider {
+      height: 100%;
+      min-height: 44px;
+      background: var(--line);
+    }
+    .base-item h4 {
+      margin: 4px 0 4px;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .base-item p {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+    }
+
+    /* Act 3: 3 Independent Pillars Showcase */
+    .pillars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    /* Pillar 1: Flagship Dark Card (Tuiqiao — Research + Paper + Grant) */
+    .tuiqiao-card {
+      background: var(--bg-dark);
+      color: #f5f5f7;
+      border-radius: var(--radius-xl);
+      padding: 44px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .tuiqiao-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .tuiqiao-top h3 {
+      margin: 6px 0 0;
+      font-size: clamp(26px, 3.2vw, 34px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+    }
+    .tuiqiao-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: #a1a1a6;
+      max-width: 420px;
+      line-height: 1.55;
+    }
+
+    /* Compact Dual-Track Ribbon inside Pillar 1 */
+    .track-ribbon {
+      display: grid;
+      grid-template-columns: 1fr 176px 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+    .ribbon-node {
+      background: var(--surface-dark);
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      color: #f5f5f7;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .ribbon-node:hover, .ribbon-node.active {
+      background: var(--surface-dark-hover);
+      border-color: rgba(102, 178, 255, 0.45);
+    }
+    .ribbon-node b { font-size: 15px; font-weight: 600; }
+    .ribbon-node span { font-size: 12.5px; color: #a1a1a6; }
+    .ribbon-bridge {
+      background: rgba(0, 113, 227, 0.2);
+      border: 1px solid rgba(79, 163, 255, 0.36);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 2px;
+    }
+    .ribbon-bridge b { font-size: 14px; color: var(--blue-light); }
+    .ribbon-bridge span { font-size: 11.5px; color: #c7d9ec; }
+
+    /* Dark Segmented Switcher inside Pillar 1 */
+    .dark-seg-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 22px;
+      border-top: 1px solid var(--line-dark);
+    }
+    .dark-seg-bar {
+      display: inline-flex;
+      gap: 4px;
+      background: #2c2c2e;
+      padding: 4px;
+      border-radius: var(--radius-pill);
+    }
+    .dark-seg-btn {
+      border: 0;
+      background: transparent;
+      color: #a1a1a6;
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .dark-seg-btn:hover { color: #ffffff; }
+    .dark-seg-btn.active {
+      background: #ffffff;
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .dark-mode-note {
+      font-size: 12.5px;
+      color: #86868b;
+    }
+
+    .tuiqiao-body {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .tuiqiao-left h4 {
+      margin: 0 0 10px;
+      font-size: clamp(22px, 2.6vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      text-wrap: balance;
+    }
+    .tuiqiao-summary {
+      margin: 0 0 20px;
+      font-size: 15px;
+      color: #a1a1a6;
+    }
+    .dark-points {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .dark-points li {
+      font-size: 14px;
+      color: #c7c7cc;
+      padding-left: 12px;
+      border-left: 2px solid rgba(102, 178, 255, 0.5);
+    }
+    .dark-points b {
+      color: #ffffff;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    .dark-prompt-box {
+      background: var(--surface-dark);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .prompt-kicker-dark {
+      font-size: 12px;
+      font-weight: 600;
+      color: #86868b;
+    }
+    .dark-prompt-quote {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.45;
     }
     .btn-apple-sm {
       background: var(--blue);
@@ -513,23 +497,17 @@
       padding: 10px 20px;
       border-radius: var(--radius-pill);
       cursor: pointer;
+      width: fit-content;
       transition: background 0.15s ease;
     }
     .btn-apple-sm:hover { background: var(--blue-hover); }
-    .prompt-divider {
-      border-top: 1px solid var(--line);
-      padding-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .alt-prompt-btn {
-      background: var(--bg-alt);
+    .dark-alt-btn {
+      background: rgba(255, 255, 255, 0.06);
       border: 0;
       border-radius: var(--radius-md);
       padding: 11px 14px;
       font-size: 13px;
-      color: var(--ink);
+      color: #e5e5ea;
       text-align: left;
       cursor: pointer;
       display: flex;
@@ -538,19 +516,134 @@
       gap: 10px;
       transition: background 0.15s ease;
     }
-    .alt-prompt-btn:hover { background: #e8e8ed; }
-    .alt-copy {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--blue);
-      flex-shrink: 0;
+    .dark-alt-btn:hover { background: rgba(255, 255, 255, 0.12); }
+    .alt-copy-dark { font-size: 12px; font-weight: 600; color: var(--blue-light); flex-shrink: 0; }
+
+    /* Pillars 2 & 3: Twin Apple Bento Cards (PaperFigure & PPTLab) */
+    .twin-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
     }
-    .spot-modules {
-      font-size: 12px;
+    .pillar-card {
+      background: var(--bg-alt);
+      border-radius: var(--radius-xl);
+      padding: 34px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .pillar-card h3 {
+      margin: 4px 0 0;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+    .pillar-summary {
+      margin: 0;
+      font-size: 15px;
+      color: var(--ink-secondary);
+      line-height: 1.55;
+    }
+    .light-points {
+      list-style: none;
+      margin: 4px 0 8px;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .light-points li {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      padding-left: 12px;
+      border-left: 2px solid rgba(0, 0, 0, 0.14);
+    }
+    .light-points.teal li { border-left-color: rgba(11, 132, 122, 0.45); }
+    .light-points.amber li { border-left-color: rgba(178, 97, 0, 0.45); }
+    .light-points b {
+      color: var(--ink);
+      font-weight: 600;
+      margin-right: 6px;
+    }
+    .light-prompt-box {
+      margin-top: auto;
+      background: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+    }
+    .prompt-kicker-light {
+      font-size: 11.5px;
+      font-weight: 600;
       color: var(--ink-muted);
     }
+    .light-prompt-quote {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .light-alt-btn {
+      background: var(--bg-alt);
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      color: var(--ink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+    .light-alt-btn:hover { background: #e8e8ed; }
+    .alt-copy-light { font-size: 12px; font-weight: 600; color: var(--blue); flex-shrink: 0; }
 
-    /* Act 4: What's New Bento Grid */
+    /* Unified Base Action Bar */
+    .base-action-bar {
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      padding: 24px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .base-action-text h4 {
+      margin: 4px 0 0;
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+    }
+    .base-action-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-soft {
+      background: #ffffff;
+      border: 0;
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .btn-soft:hover { background: var(--ink); color: #ffffff; }
+
+    /* Act 4: What's New */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -570,10 +663,7 @@
       transition: all 0.15s ease;
     }
     .pill-filter:hover { color: var(--ink); }
-    .pill-filter.active {
-      background: var(--ink);
-      color: #ffffff;
-    }
+    .pill-filter.active { background: var(--ink); color: #ffffff; }
     .release-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -595,10 +685,7 @@
       font-size: 12.5px;
       color: var(--ink-muted);
     }
-    .rel-repo {
-      font-weight: 600;
-      color: var(--ink);
-    }
+    .rel-repo { font-weight: 600; color: var(--ink); }
     .rel-ver {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       color: var(--blue);
@@ -619,16 +706,8 @@
       line-height: 1.6;
       flex: 1;
     }
-    .rel-more-link {
-      font-size: 13.5px;
-      font-weight: 500;
-      margin-top: 6px;
-      width: fit-content;
-    }
-    .center-more {
-      text-align: center;
-      margin-top: 26px;
-    }
+    .rel-more-link { font-size: 13.5px; font-weight: 500; margin-top: 6px; width: fit-content; }
+    .center-more { text-align: center; margin-top: 26px; }
     .btn-ghost {
       background: transparent;
       border: 0;
@@ -640,7 +719,7 @@
     }
     .btn-ghost:hover { text-decoration: underline; }
 
-    /* Act 5: 3-Step Quickstart */
+    /* Act 5: Quickstart */
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -661,18 +740,8 @@
       color: var(--ink-muted);
       line-height: 1;
     }
-    .step-tile h4 {
-      margin: 6px 0 0;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-    }
-    .step-tile p {
-      margin: 0;
-      font-size: 14px;
-      color: var(--ink-secondary);
-      flex: 1;
-    }
+    .step-tile h4 { margin: 6px 0 0; font-size: 19px; font-weight: 700; }
+    .step-tile p { margin: 0; font-size: 14px; color: var(--ink-secondary); flex: 1; }
     .step-action {
       margin-top: 10px;
       background: none;
@@ -723,18 +792,19 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 900px) {
-      .arch-card { grid-template-columns: 1fr; padding: 28px 24px; gap: 14px; }
-      .arch-arrow { transform: rotate(90deg); }
-      .loop-strip { grid-template-columns: 1fr; }
-      .spotlight { grid-template-columns: 1fr; padding: 28px 24px; gap: 24px; }
-      .release-grid, .steps-grid { grid-template-columns: 1fr; }
+      .pillar-nav-grid, .track-ribbon, .tuiqiao-body, .twin-grid, .release-grid, .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .base-strip { grid-template-columns: 1fr; gap: 16px; }
+      .base-divider { min-height: 1px; height: 1px; width: 100%; }
+      .tuiqiao-card, .pillar-card { padding: 28px 24px; }
+      .overview-panel { padding: 24px; }
     }
     @media (max-width: 640px) {
       .band { padding: 64px 0; }
       .hero { padding: 64px 0 48px; }
       .nav-links { display: none; }
-      .dark-card { padding: 30px 22px; }
-      .segment-bar { border-radius: var(--radius-lg); }
+      .base-action-bar { padding: 20px; }
     }
   </style>
 </head>
@@ -743,10 +813,10 @@
     <div class="topbar-inner">
       <div class="brand">TuTStudio</div>
       <nav class="nav-links">
-        <a href="#logic">脉络</a>
-        <a href="#scenarios">场景</a>
-        <a href="#releases">更新</a>
-        <a href="#quickstart">上手</a>
+        <a href="#overview">总览</a>
+        <a href="#pillars">三大板块</a>
+        <a href="#releases">最近更新</a>
+        <a href="#quickstart">3 步上手</a>
       </nav>
       <button class="nav-cta" id="nav-copy-sync" type="button">同步更新</button>
     </div>
@@ -771,93 +841,110 @@
   </section>
 
   <main>
-    <section id="logic" class="band band-alt">
+    <section id="overview" class="band band-alt">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">五个仓库，一总管加两翼。</h2>
-          <p class="section-lead">1 个总管自动调度，1 个经验库沉淀方法，3 个工坊交付成品。</p>
+          <h2 class="section-title">一套底座，三大板块。</h2>
+          <p class="section-lead">底座管调度、经验与同步；三大业务各自独立，按需直接用。</p>
         </div>
 
-        <div class="arch-card">
-          <div class="arch-col">
-            <span class="arch-kicker">使用入口</span>
-            <h3>你提需求</h3>
-            <p>大白话直接说明需求。</p>
+        <div class="overview-panel">
+          <div class="overview-label">上层 · 三大独立板块（按交付物分开，点击直达）</div>
+          <div class="pillar-nav-grid">
+            <a class="pillar-nav-tile" href="#pillar-tuiqiao">
+              <span class="tile-kicker kicker-blue">板块一 · Tuiqiao</span>
+              <h3>科研与写作</h3>
+              <p>做研究、写论文、写本子合在这一块。</p>
+              <span class="tile-jump">看用法 ›</span>
+            </a>
+
+            <a class="pillar-nav-tile" href="#pillar-figure">
+              <span class="tile-kicker kicker-teal">板块二 · PaperFigure</span>
+              <h3>科研绘图</h3>
+              <p>顶会选型、护栏模板与实验表格规范。</p>
+              <span class="tile-jump">看用法 ›</span>
+            </a>
+
+            <a class="pillar-nav-tile" href="#pillar-ppt">
+              <span class="tile-kicker kicker-amber">板块三 · PPTLab</span>
+              <h3>学术汇报</h3>
+              <p>可编辑 PPTX、渲染质检与截图重建。</p>
+              <span class="tile-jump">看用法 ›</span>
+            </a>
           </div>
 
-          <div class="arch-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
+          <div class="support-arrow">↑ 全程自动调度与方法支撑 ↑</div>
 
-          <div class="arch-col">
-            <span class="arch-kicker blue">总管 · 1 仓</span>
-            <h3>AgentProfile</h3>
-            <p>自动唤醒技能，一键同步。</p>
-          </div>
-
-          <div class="arch-arrow" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
-          </div>
-
-          <div class="arch-split">
-            <div class="arch-tile">
-              <span class="arch-kicker teal">经验大脑 · 1 仓</span>
+          <div class="base-strip">
+            <div class="base-item">
+              <span class="overview-label">底座 · 自动总管</span>
+              <h4>AgentProfile</h4>
+              <p>开口自动唤醒对应板块，一句话安全同步全部团队仓库。</p>
+            </div>
+            <div class="base-divider" aria-hidden="true"></div>
+            <div class="base-item">
+              <span class="overview-label">底座 · 经验大脑</span>
               <h4>ExperienceHub</h4>
-              <p>教 AI 判断与避坑；课题沉淀的新经验也可提 PR 回流全队。</p>
+              <p>沉淀 7 大领域方法与避坑指南；新经验可提 PR 回流全队。</p>
             </div>
-            <div class="arch-tile">
-              <span class="arch-kicker amber">三大工坊 · 3 仓（按需调用）</span>
-              <h4>Tuiqiao · PaperFigure · PPTLab</h4>
-              <p>分别交付科研与论文/本子、顶会科研图、可编辑学术 PPT。</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="dark-card">
-          <div class="dark-head">
-            <h3>研究尽管试错。<br/>论文稳步收敛。</h3>
-            <p>在 Tuiqiao 中，研究与论文分属两个独立窗口。各记各的账，靠「研文桥」自动对账，绝不改乱稿子，也绝不漏改数字。</p>
-          </div>
-
-          <div class="loop-strip">
-            <button class="loop-btn" type="button" data-jump-scenario="research">
-              <span class="loop-num">研究轨 · 允许推翻与止损</span>
-              <b>开题与实验</b>
-              <span>调研定界、快速试错、排障定位、冻结真数。</span>
-            </button>
-
-            <div class="loop-bridge">
-              <b>⇄ 研文桥</b>
-              <span>唯一通信口<br/>10 行只读看板<br/>反转亮灯防漏数</span>
-            </div>
-
-            <button class="loop-btn" type="button" data-jump-scenario="paper">
-              <span class="loop-num">论文轨 · 线性收敛与验真</span>
-              <b>论文写作与终审</b>
-              <span>先跑通框架，真数到位自动核销，24 问红队与 PDF 验真。</span>
-            </button>
-          </div>
-
-          <div class="dark-footnote">
-            <span><b>随时按需调用：</b>写稿或复盘期间随时用 PaperFigure 画图、PPTLab 做汇报。</span>
-            <span><b>独立流程：</b>写基金本子走独立申请书流程，不占用研文双轨。</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="scenarios" class="band">
+    <section id="pillars" class="band">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">今天做什么，选一个直接开口。</h2>
-          <p class="section-lead">点下方场景切换，复制一句口令就能让 AI 干活。</p>
+          <h2 class="section-title">三大板块，各管各的事。</h2>
+          <p class="section-lead">不用跨块拼凑——找到你今天要交付的东西，复制口令直接开口。</p>
         </div>
 
-        <div class="segment-wrap">
-          <div class="segment-bar" id="segment-bar" role="tablist" aria-label="使用场景"></div>
-        </div>
+        <div class="pillars-stack">
+          <article id="pillar-tuiqiao" class="tuiqiao-card">
+            <div class="tuiqiao-top">
+              <div>
+                <span class="tile-kicker kicker-blue">板块一 · Tuiqiao</span>
+                <h3>科研与写作</h3>
+              </div>
+              <p class="tuiqiao-desc">做研究、写论文、写本子都在这一块。研究与论文分窗口跑，靠「研文桥」自动对账，绝不改乱稿子。</p>
+            </div>
 
-        <div class="spotlight" id="spotlight"></div>
+            <div class="track-ribbon">
+              <button class="ribbon-node" id="ribbon-research" type="button" data-mode="research">
+                <b>研究轨 · 开题与实验</b>
+                <span>允许推翻试错，冻结真数</span>
+              </button>
+              <div class="ribbon-bridge">
+                <b>⇄ 研文桥</b>
+                <span>10 行只读看板 · 防漏数</span>
+              </div>
+              <button class="ribbon-node" id="ribbon-paper" type="button" data-mode="paper">
+                <b>论文轨 · 写作与终审</b>
+                <span>先预演框架，真数到位验真</span>
+              </button>
+            </div>
+
+            <div class="dark-seg-row">
+              <div class="dark-seg-bar" id="tuiqiao-tabs" role="tablist" aria-label="科研与写作子任务"></div>
+              <span class="dark-mode-note" id="tuiqiao-track-note"></span>
+            </div>
+
+            <div class="tuiqiao-body" id="tuiqiao-body"></div>
+          </article>
+
+          <div class="twin-grid" id="visual-pillars"></div>
+
+          <div class="base-action-bar">
+            <div class="base-action-text">
+              <span class="overview-label">底座能力 · AgentProfile × ExperienceHub</span>
+              <h4>新课题秒定目录边界，好经验一键同步与回流。</h4>
+            </div>
+            <div class="base-action-btns">
+              <button class="btn-soft" id="btn-copy-scaffold" type="button">复制「规划新课题目录」</button>
+              <button class="btn-soft" id="btn-copy-base-sync" type="button">复制「帮我同步团队更新」</button>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -888,14 +975,14 @@
 
   <footer>
     <div class="container footer-inner">
-      <span id="footer-meta">TuTStudio · 团队共享科研与写作体系</span>
+      <span>TuTStudio · 团队共享科研与写作体系</span>
       <span>仅展示脱敏上层能力 · 完整文档与代码见团队私有仓库</span>
     </div>
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./site-data.js?v=20261216-4"></script>
+  <script src="./site-data.js?v=20261216-5"></script>
   <script>
     (function () {
       const data = window.TUTSTUDIO_DATA;
@@ -932,7 +1019,7 @@
         }[c]));
       }
 
-      // Hero
+      // Hero & Base buttons
       document.title = data.meta.title;
       $("hero-eyebrow").textContent = data.meta.eyebrow + " · 更新于 " + data.meta.updatedAt;
       $("hero-l1").textContent = data.meta.headlineLine1;
@@ -942,13 +1029,15 @@
       const bindSync = () => copyText(data.meta.syncPrompt, "同步口令");
       $("btn-copy-sync").addEventListener("click", bindSync);
       $("nav-copy-sync").addEventListener("click", bindSync);
+      $("btn-copy-base-sync").addEventListener("click", bindSync);
+      $("btn-copy-scaffold").addEventListener("click", () => copyText(data.meta.scaffoldPrompt, "新课题目录口令"));
 
       // State
-      let activeScenario = data.scenarios[0].id;
+      let activeMode = data.tuiqiaoModes[0].id;
       let activeRepo = "all";
       let showAllReleases = false;
 
-      // Quiet version bar (click -> jump to releases filtered by repo)
+      // Quiet version bar -> jump & filter releases
       $("version-bar").innerHTML = data.repoVersions.map((r) => `
         <button class="ver-link" type="button" data-jump-repo="${esc(r.name)}">
           <b>${esc(r.name)}</b>
@@ -966,71 +1055,93 @@
         });
       });
 
-      // Dark loop strip -> jump & select scenario
-      document.querySelectorAll("[data-jump-scenario]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeScenario = btn.dataset.jumpScenario;
-          renderSegments();
-          renderSpotlight();
-          $("scenarios").scrollIntoView({ behavior: "smooth" });
-        });
-      });
+      // Pillar 1: Tuiqiao (Research + Paper + Grant)
+      function renderTuiqiao() {
+        const mode = data.tuiqiaoModes.find((m) => m.id === activeMode) || data.tuiqiaoModes[0];
 
-      // Segmented Scenarios
-      function renderSegments() {
-        const bar = $("segment-bar");
-        bar.innerHTML = data.scenarios.map((s) => `
+        // Ribbon active state
+        $("ribbon-research").classList.toggle("active", activeMode === "research");
+        $("ribbon-paper").classList.toggle("active", activeMode === "paper");
+
+        // Tabs
+        const tabs = $("tuiqiao-tabs");
+        tabs.innerHTML = data.tuiqiaoModes.map((m) => `
           <button
-            class="seg-btn ${activeScenario === s.id ? "active" : ""}"
+            class="dark-seg-btn ${activeMode === m.id ? "active" : ""}"
             type="button"
             role="tab"
-            aria-selected="${activeScenario === s.id ? "true" : "false"}"
-            data-sid="${esc(s.id)}"
-          >${esc(s.tabLabel)}</button>
+            aria-selected="${activeMode === m.id ? "true" : "false"}"
+            data-mode="${esc(m.id)}"
+          >${esc(m.tabLabel)}</button>
         `).join("");
 
-        bar.querySelectorAll("[data-sid]").forEach((btn) => {
+        tabs.querySelectorAll("[data-mode]").forEach((btn) => {
           btn.addEventListener("click", () => {
-            activeScenario = btn.dataset.sid;
-            renderSegments();
-            renderSpotlight();
+            activeMode = btn.dataset.mode;
+            renderTuiqiao();
           });
         });
-      }
 
-      function renderSpotlight() {
-        const s = data.scenarios.find((x) => x.id === activeScenario) || data.scenarios[0];
-        $("spotlight").innerHTML = `
-          <div class="spot-left">
-            <span class="spot-tag">${esc(s.stageTag)}</span>
-            <h3>${esc(s.title)}</h3>
-            <p class="spot-summary">${esc(s.summary)}</p>
-            <ul class="spot-points">
-              ${s.points.map((p) => `<li><b>${esc(p.key)}</b>${esc(p.desc)}</li>`).join("")}
+        $("tuiqiao-track-note").textContent = mode.trackLabel;
+
+        $("tuiqiao-body").innerHTML = `
+          <div class="tuiqiao-left">
+            <h4>${esc(mode.title)}</h4>
+            <p class="tuiqiao-summary">${esc(mode.summary)}</p>
+            <ul class="dark-points">
+              ${mode.points.map((p) => `<li><b>${esc(p.key)}</b>${esc(p.desc)}</li>`).join("")}
             </ul>
           </div>
 
-          <div class="prompt-card">
-            <span class="prompt-kicker">直接发给 AI</span>
-            <p class="prompt-quote">「${esc(s.primaryPrompt)}」</p>
-            <div class="prompt-actions">
-              <button class="btn-apple-sm" type="button" data-copy="${esc(s.primaryPrompt)}">复制这句口令</button>
-            </div>
-            <div class="prompt-divider">
-              <span class="prompt-kicker">或者这样说</span>
-              <button class="alt-prompt-btn" type="button" data-copy="${esc(s.extraPrompt)}">
-                <span>「${esc(s.extraPrompt)}」</span>
-                <span class="alt-copy">复制</span>
-              </button>
-              <span class="spot-modules">自动联动：${esc(s.modules)}</span>
-            </div>
+          <div class="dark-prompt-box">
+            <span class="prompt-kicker-dark">直接发给 AI</span>
+            <p class="dark-prompt-quote">「${esc(mode.primaryPrompt)}」</p>
+            <button class="btn-apple-sm" type="button" data-copy="${esc(mode.primaryPrompt)}">复制这句口令</button>
+            <button class="dark-alt-btn" type="button" data-copy="${esc(mode.extraPrompt)}">
+              <span>「${esc(mode.extraPrompt)}」</span>
+              <span class="alt-copy-dark">复制</span>
+            </button>
           </div>
         `;
 
-        $("spotlight").querySelectorAll("[data-copy]").forEach((btn) => {
+        $("tuiqiao-body").querySelectorAll("[data-copy]").forEach((btn) => {
           btn.addEventListener("click", () => copyText(btn.dataset.copy, "口令"));
         });
       }
+
+      document.querySelectorAll(".ribbon-node[data-mode]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeMode = btn.dataset.mode;
+          renderTuiqiao();
+        });
+      });
+
+      // Pillars 2 & 3: PaperFigure & PPTLab
+      $("visual-pillars").innerHTML = data.visualPillars.map((p) => `
+        <article id="${esc(p.id)}" class="pillar-card">
+          <div>
+            <span class="tile-kicker kicker-${esc(p.tone)}">${esc(p.kicker)}</span>
+            <h3>${esc(p.title)}</h3>
+          </div>
+          <p class="pillar-summary">${esc(p.summary)}</p>
+          <ul class="light-points ${esc(p.tone)}">
+            ${p.points.map((pt) => `<li><b>${esc(pt.key)}</b>${esc(pt.desc)}</li>`).join("")}
+          </ul>
+          <div class="light-prompt-box">
+            <span class="prompt-kicker-light">直接发给 AI</span>
+            <p class="light-prompt-quote">「${esc(p.primaryPrompt)}」</p>
+            <button class="btn-apple-sm" type="button" data-copy="${esc(p.primaryPrompt)}">复制这句口令</button>
+            <button class="light-alt-btn" type="button" data-copy="${esc(p.extraPrompt)}">
+              <span>「${esc(p.extraPrompt)}」</span>
+              <span class="alt-copy-light">复制</span>
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      $("visual-pillars").querySelectorAll("[data-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => copyText(btn.dataset.copy, "口令"));
+      });
 
       // Releases
       const repos = ["all", ...data.repoVersions.map((r) => r.name)];
@@ -1104,8 +1215,7 @@
         });
       });
 
-      renderSegments();
-      renderSpotlight();
+      renderTuiqiao();
       renderReleaseFilters();
       renderReleases();
     })();
