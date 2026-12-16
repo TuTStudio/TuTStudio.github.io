@@ -16,9 +16,9 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.8.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.9.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.5.0", role: "科研与写作" },
-    { name: "AgentProfile", version: "v2.5.0", role: "自动调度" },
+    { name: "AgentProfile", version: "v2.6.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
     { name: "PPTLab", version: "v1.0.0", role: "学术汇报" }
   ],
@@ -232,6 +232,22 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-16",
+      repo: "AgentProfile",
+      version: "v2.6.0",
+      title: "新增防局部打转主线规则，双轨技能对齐 Tuiqiao v1.5。",
+      summary: "开新路线前先锁主线看板与决策分叉点，连改两轮无起色自动止损自检；学术技能全面对齐双轨单写与主稿 PDF 验真，并直链在线门户。",
+      url: "https://github.com/TuTStudio/AgentProfile/releases/tag/v2.6.0"
+    },
+    {
+      date: "2026-12-16",
+      repo: "ExperienceHub",
+      version: "v1.9.0",
+      title: "补齐顶会极简 PPT 五法、无字机制图与 PDF 防降采样校验。",
+      summary: "防止汇报重构时统计图退化成纯文字表，补齐开场动机自检、无字机制图叠加原生标注，以及无头导 PDF 防隐形降采样与数学字体校验。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.9.0"
+    },
     {
       date: "2026-12-16",
       repo: "ExperienceHub",
