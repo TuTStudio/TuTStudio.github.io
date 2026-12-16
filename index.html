@@ -325,15 +325,15 @@
     }
     .loop-strip {
       display: grid;
-      grid-template-columns: 1fr 126px 1fr 1fr 1fr;
-      gap: 12px;
+      grid-template-columns: 1fr 176px 1fr;
+      gap: 16px;
       align-items: stretch;
     }
     .loop-btn {
       background: var(--surface-dark);
       border: 1px solid transparent;
       border-radius: var(--radius-lg);
-      padding: 18px 16px;
+      padding: 22px 22px;
       color: #f5f5f7;
       text-align: left;
       cursor: pointer;
@@ -348,33 +348,46 @@
       transform: translateY(-2px);
     }
     .loop-num {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       color: #86868b;
     }
     .loop-btn b {
-      font-size: 16px;
+      font-size: 19px;
       font-weight: 600;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
     .loop-btn span {
-      font-size: 12.5px;
+      font-size: 13.5px;
       color: #a1a1a6;
+      line-height: 1.5;
     }
     .loop-bridge {
-      background: rgba(0, 113, 227, 0.22);
-      border: 1px solid rgba(79, 163, 255, 0.35);
+      background: rgba(0, 113, 227, 0.2);
+      border: 1px solid rgba(79, 163, 255, 0.36);
       border-radius: var(--radius-lg);
-      padding: 14px 12px;
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      gap: 4px;
+      gap: 5px;
     }
-    .loop-bridge b { font-size: 14px; color: #66b2ff; }
-    .loop-bridge span { font-size: 11.5px; color: #c7d9ec; line-height: 1.4; }
+    .loop-bridge b { font-size: 15px; color: #66b2ff; }
+    .loop-bridge span { font-size: 12px; color: #c7d9ec; line-height: 1.45; }
+    .dark-footnote {
+      margin: 24px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-dark);
+      font-size: 13px;
+      color: #a1a1a6;
+      line-height: 1.6;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+    .dark-footnote b { color: #f5f5f7; font-weight: 500; }
 
     /* Act 3: Apple Segmented Control + Focused Spotlight Bento */
     .segment-wrap {
@@ -761,15 +774,15 @@
     <section id="logic" class="band band-alt">
       <div class="container">
         <div class="section-header">
-          <h2 class="section-title">五个仓库，合起来只有三层。</h2>
-          <p class="section-lead">你只需说人话。规则层自动帮你调用经验与工坊。</p>
+          <h2 class="section-title">五个仓库，一总管加两翼。</h2>
+          <p class="section-lead">1 个总管自动调度，1 个经验库沉淀方法，3 个工坊交付成品。</p>
         </div>
 
         <div class="arch-card">
           <div class="arch-col">
-            <span class="arch-kicker">第一层 · 入口</span>
+            <span class="arch-kicker">使用入口</span>
             <h3>你提需求</h3>
-            <p>直接用大白话说明今天要做什么。</p>
+            <p>大白话直接说明需求。</p>
           </div>
 
           <div class="arch-arrow" aria-hidden="true">
@@ -777,9 +790,9 @@
           </div>
 
           <div class="arch-col">
-            <span class="arch-kicker blue">第二层 · 总管</span>
+            <span class="arch-kicker blue">总管 · 1 仓</span>
             <h3>AgentProfile</h3>
-            <p>自动匹配技能，一键同步。</p>
+            <p>自动唤醒技能，一键同步。</p>
           </div>
 
           <div class="arch-arrow" aria-hidden="true">
@@ -788,14 +801,14 @@
 
           <div class="arch-split">
             <div class="arch-tile">
-              <span class="arch-kicker teal">第三层 · 经验大脑</span>
+              <span class="arch-kicker teal">经验大脑 · 1 仓</span>
               <h4>ExperienceHub</h4>
-              <p>教 AI 怎么判断、避坑，覆盖科研到写作 7 大领域。</p>
+              <p>教 AI 判断与避坑；课题沉淀的新经验也可提 PR 回流全队。</p>
             </div>
             <div class="arch-tile">
-              <span class="arch-kicker amber">第三层 · 三大工坊</span>
+              <span class="arch-kicker amber">三大工坊 · 3 仓（按需调用）</span>
               <h4>Tuiqiao · PaperFigure · PPTLab</h4>
-              <p>分别负责论文与研究流程、顶会科研图、可编辑学术 PPT。</p>
+              <p>分别交付科研与论文/本子、顶会科研图、可编辑学术 PPT。</p>
             </div>
           </div>
         </div>
@@ -803,38 +816,31 @@
         <div class="dark-card">
           <div class="dark-head">
             <h3>研究尽管试错。<br/>论文稳步收敛。</h3>
-            <p>两个 AI 窗口各管各的状态，靠「研文桥」自动对账，绝不改乱稿子，也绝不漏改数字。</p>
+            <p>在 Tuiqiao 中，研究与论文分属两个独立窗口。各记各的账，靠「研文桥」自动对账，绝不改乱稿子，也绝不漏改数字。</p>
           </div>
 
           <div class="loop-strip">
             <button class="loop-btn" type="button" data-jump-scenario="research">
-              <span class="loop-num">01 · 研究轨</span>
+              <span class="loop-num">研究轨 · 允许推翻与止损</span>
               <b>开题与实验</b>
-              <span>调研、试错、冻结真数</span>
+              <span>调研定界、快速试错、排障定位、冻结真数。</span>
             </button>
 
             <div class="loop-bridge">
               <b>⇄ 研文桥</b>
-              <span>10 行看板<br/>自动对账</span>
+              <span>唯一通信口<br/>10 行只读看板<br/>反转亮灯防漏数</span>
             </div>
 
             <button class="loop-btn" type="button" data-jump-scenario="paper">
-              <span class="loop-num">02 · 论文轨</span>
-              <b>论文与本子</b>
-              <span>先预演，换真数终审</span>
+              <span class="loop-num">论文轨 · 线性收敛与验真</span>
+              <b>论文写作与终审</b>
+              <span>先跑通框架，真数到位自动核销，24 问红队与 PDF 验真。</span>
             </button>
+          </div>
 
-            <button class="loop-btn" type="button" data-jump-scenario="figure">
-              <span class="loop-num">03 · 视觉交付</span>
-              <b>科研图与 PPT</b>
-              <span>顶会出图，直出汇报</span>
-            </button>
-
-            <button class="loop-btn" type="button" data-jump-scenario="engineering">
-              <span class="loop-num">04 · 团队共建</span>
-              <b>同步与回流</b>
-              <span>好经验脱敏共享全队</span>
-            </button>
+          <div class="dark-footnote">
+            <span><b>随时按需调用：</b>写稿或复盘期间随时用 PaperFigure 画图、PPTLab 做汇报。</span>
+            <span><b>独立流程：</b>写基金本子走独立申请书流程，不占用研文双轨。</span>
           </div>
         </div>
       </div>
@@ -889,7 +895,7 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./site-data.js?v=20261216-3"></script>
+  <script src="./site-data.js?v=20261216-4"></script>
   <script>
     (function () {
       const data = window.TUTSTUDIO_DATA;

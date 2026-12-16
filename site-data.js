@@ -26,7 +26,7 @@ window.TUTSTUDIO_DATA = {
     {
       id: "research",
       tabLabel: "开题与实验",
-      stageTag: "01 · 研究轨",
+      stageTag: "Tuiqiao · 研究轨",
       title: "先看清赛道，再动手跑实验。",
       summary: "立项防撞车，指标涨不动时先找真根因，不再盲调超参。",
       points: [
@@ -41,7 +41,7 @@ window.TUTSTUDIO_DATA = {
     {
       id: "paper",
       tabLabel: "写论文",
-      stageTag: "02 · 论文轨",
+      stageTag: "Tuiqiao · 论文轨",
       title: "先搭好终稿，再稳稳换真数。",
       summary: "双窗口分工互不覆盖，投稿前自动查漏数、核 PDF、写回复。",
       points: [
@@ -56,7 +56,7 @@ window.TUTSTUDIO_DATA = {
     {
       id: "grant",
       tabLabel: "写本子",
-      stageTag: "02 · 基金申请",
+      stageTag: "Tuiqiao · 独立本子流程",
       title: "先吃透指南，再逐栏写立意。",
       summary: "确保科学问题、技术路线、预算与进度表前后严丝合缝。",
       points: [
@@ -71,7 +71,7 @@ window.TUTSTUDIO_DATA = {
     {
       id: "figure",
       tabLabel: "画科研图",
-      stageTag: "03 · 视觉交付",
+      stageTag: "PaperFigure · 按需调用",
       title: "按顶会样板，直接套模板出图。",
       summary: "告别盲调配色和文字重叠，正文图与附录表各司其职。",
       points: [
@@ -86,7 +86,7 @@ window.TUTSTUDIO_DATA = {
     {
       id: "ppt",
       tabLabel: "做 PPT",
-      stageTag: "03 · 学术汇报",
+      stageTag: "PPTLab · 按需调用",
       title: "从论文出发，直出可编辑幻灯片。",
       summary: "按故事线排布组会与答辩结构，也能把旧截图还原成可编辑页。",
       points: [
@@ -101,7 +101,7 @@ window.TUTSTUDIO_DATA = {
     {
       id: "engineering",
       tabLabel: "工程与同步",
-      stageTag: "04 · 团队共建",
+      stageTag: "AgentProfile · 脚手架与同步",
       title: "目录秒定型，好经验全队共享。",
       summary: "新开课题三秒分清代码与数据边界，一句话同步全队最新能力。",
       points: [
