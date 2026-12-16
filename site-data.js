@@ -16,9 +16,9 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.11.0", role: "经验大脑" },
-    { name: "Tuiqiao", version: "v1.6.0", role: "科研与写作" },
-    { name: "AgentProfile", version: "v2.7.0", role: "自动调度" },
+    { name: "ExperienceHub", version: "v1.12.0", role: "经验大脑" },
+    { name: "Tuiqiao", version: "v1.7.0", role: "科研与写作" },
+    { name: "AgentProfile", version: "v2.8.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
     { name: "PPTLab", version: "v1.0.0", role: "学术汇报" }
   ],
@@ -232,6 +232,30 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-16",
+      repo: "AgentProfile",
+      version: "v2.8.0",
+      title: "常驻规则与核心技能回归轻路由，上线防回弹文档与路由体检脚本。",
+      summary: "常驻提示词移除过重科研专项与动态库存数，6 个高频技能瘦身 25%–44% 并嵌入归位三铁律；新增独立只读 check_doc_links.py 自动核查新增断链、迁页旧锚点兼容与跨仓路由。",
+      url: "https://github.com/TuTStudio/AgentProfile/releases/tag/v2.8.0"
+    },
+    {
+      date: "2026-12-16",
+      repo: "Tuiqiao",
+      version: "v1.7.0",
+      title: "统一研文桥兼容路径与三档校验命令，归档历史任务书并收口索引。",
+      summary: "统一 bridge.md 自动发现与历史比对路径并补全 70 项单测；在唯一权威集中定义 T3 即时阻断与研究/双轨/投稿三档校验；13 份旧设计稿归入 archive/，REGISTRY 统一指向工具清单。",
+      url: "https://github.com/TuTStudio/Tuiqiao/releases/tag/v1.7.0"
+    },
+    {
+      date: "2026-12-16",
+      repo: "ExperienceHub",
+      version: "v1.12.0",
+      title: "科研思路拆出两篇正交专项并收薄母页，切清调度与加速边界。",
+      summary: "新增《随机多步与闭环评测》与《模型比较与混淆诊断》，两篇母页大幅瘦身且 47 个历史旧锚点零丢失；划清 02 调度与 06 加速边界，拆开工作环境长段并统一贡献角色说明。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.12.0"
+    },
     {
       date: "2026-12-16",
       repo: "ExperienceHub",
