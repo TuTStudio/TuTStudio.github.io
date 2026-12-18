@@ -8,7 +8,7 @@ window.TUTSTUDIO_DATA = {
     headlineLine1: "把团队的科研体系，",
     headlineLine2: "直接装进你的 AI。",
     subtitle: "科研写作、科研绘图、学术汇报——三大能力开口就能用。",
-    updatedAt: "2026-12-16",
+    updatedAt: "2026-12-18",
     syncPrompt: "帮我同步团队更新",
     setupPrompt: "帮我完成首次配置",
     scaffoldPrompt: "我要开新课题，按团队科研脚手架帮我规划目录",
@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.12.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.13.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.7.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.8.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-18",
+      repo: "ExperienceHub",
+      version: "v1.13.0",
+      title: "高频协作工作台第一性原理、多视角状态解耦与并行防漂移发布闭环。",
+      summary: "拆分前端通用底座与按需场景卡，新增多用户协作平台端到端场景；提炼手眼局部性（修饰键直落与原地 ✓/✕ 确认）、全生命周期单源渲染、多账号切号守卫顺序铁律、防信息架构熵增、按数据契约划分删除可逆边界、双边几何区间验真与多会话动态防漂移原子发布闭环。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.13.0"
+    },
     {
       date: "2026-12-16",
       repo: "AgentProfile",
