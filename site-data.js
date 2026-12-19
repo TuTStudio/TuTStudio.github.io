@@ -8,7 +8,7 @@ window.TUTSTUDIO_DATA = {
     headlineLine1: "把团队的科研体系，",
     headlineLine2: "直接装进你的 AI。",
     subtitle: "科研写作、科研绘图、学术汇报——三大能力开口就能用。",
-    updatedAt: "2026-12-18",
+    updatedAt: "2026-12-19",
     syncPrompt: "帮我同步团队更新",
     setupPrompt: "帮我完成首次配置",
     scaffoldPrompt: "我要开新课题，按团队科研脚手架帮我规划目录",
@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.13.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.14.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.7.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.8.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-19",
+      repo: "ExperienceHub",
+      version: "v1.14.0",
+      title: "科研卡点 30 秒速查与反演核验，补齐人机协作双轨与扁平留痕闭环。",
+      summary: "新增科研探究按症状速查路由表，补全候选可达性解耦、反演复盘与线上线下导出配置一致性硬核验；同步沉淀人机推荐层×人类产出层正交双轨、存量零迁移只读验签回填、扁平留痕工作台验收硬锁、长任务瓶颈对齐进度条与自动缓存末块落盘防线。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.14.0"
+    },
     {
       date: "2026-12-18",
       repo: "ExperienceHub",
