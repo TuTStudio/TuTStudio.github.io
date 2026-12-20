@@ -16,9 +16,9 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.15.0", role: "经验大脑" },
-    { name: "Tuiqiao", version: "v1.8.0", role: "科研与写作" },
-    { name: "AgentProfile", version: "v2.9.0", role: "自动调度" },
+    { name: "ExperienceHub", version: "v1.16.0", role: "经验大脑" },
+    { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
+    { name: "AgentProfile", version: "v2.10.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
     { name: "PPTLab", version: "v1.0.0", role: "学术汇报" }
   ],
@@ -232,6 +232,30 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-20",
+      repo: "AgentProfile",
+      version: "v2.10.0",
+      title: "关键卡点主动查经验，海报专项入口和纯入口修复更直接。",
+      summary: "非表层任务中遇到反常结果、返工或关键取舍时按问题回查，已读且条件未变的方法直接沿用；经验回流复用原建议卡，已核实的入口缺口轻量修复；学术汇报 Skill 支持 Poster、墙报和壁报，科研 Skill 接入可选科研工作台。",
+      url: "https://github.com/TuTStudio/AgentProfile/releases/tag/v2.10.0"
+    },
+    {
+      date: "2026-12-20",
+      repo: "ExperienceHub",
+      version: "v1.16.0",
+      title: "学术海报与经验使用路径完善，新增科研排障和工程实践。",
+      summary: "新增学术海报专项、版式测量和高清回放方法，强化任务症状检索与经验贡献流程；补充研究决策、反常证据、干预对照、共享盘与本地环境排查，以及连续可视化、协作审阅、草稿保护和发布提速经验。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.16.0"
+    },
+    {
+      date: "2026-12-20",
+      repo: "Tuiqiao",
+      version: "v1.9.0",
+      title: "可选科研工作台与只读一致性检查。",
+      summary: "提供一个当前研究入口、决策链与反常证据记录模板，支持按证据等级保留失败实验中的局部成果；只读检查帮助定位跨文件引用、路线状态、协议阈值与摘要冲突，普通调试沿用原流程。",
+      url: "https://github.com/TuTStudio/Tuiqiao/releases/tag/v1.9.0"
+    },
     {
       date: "2026-12-20",
       repo: "AgentProfile",
