@@ -8,7 +8,7 @@ window.TUTSTUDIO_DATA = {
     headlineLine1: "把团队的科研体系，",
     headlineLine2: "直接装进你的 AI。",
     subtitle: "科研写作、科研绘图、学术汇报——三大能力开口就能用。",
-    updatedAt: "2026-12-19",
+    updatedAt: "2026-12-20",
     syncPrompt: "帮我同步团队更新",
     setupPrompt: "帮我完成首次配置",
     scaffoldPrompt: "我要开新课题，按团队科研脚手架帮我规划目录",
@@ -16,9 +16,9 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.14.0", role: "经验大脑" },
-    { name: "Tuiqiao", version: "v1.7.0", role: "科研与写作" },
-    { name: "AgentProfile", version: "v2.8.0", role: "自动调度" },
+    { name: "ExperienceHub", version: "v1.15.0", role: "经验大脑" },
+    { name: "Tuiqiao", version: "v1.8.0", role: "科研与写作" },
+    { name: "AgentProfile", version: "v2.9.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
     { name: "PPTLab", version: "v1.0.0", role: "学术汇报" }
   ],
@@ -232,6 +232,30 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-20",
+      repo: "AgentProfile",
+      version: "v2.9.0",
+      title: "先查全库总目录与个人常驻配置，明确 5 类联网边界并守护 113 条技能路由。",
+      summary: "在守住 24 KB 防截断红线下，全局规则升级为先查 CATALOG.md 与个人层顶部常驻配置，改稿或长对话恢复时复核受影响规则；明确 5 类必须联网核查官方一手源的条件与四级冲突裁决顺位；修复科研绘图与论文审改技能断点，新增经验回流两问升维闸门，并将路由检查从 25 项扩展到 113 项全覆盖。",
+      url: "https://github.com/TuTStudio/AgentProfile/releases/tag/v2.9.0"
+    },
+    {
+      date: "2026-12-20",
+      repo: "Tuiqiao",
+      version: "v1.8.0",
+      title: "红队审改防退化闭环与只读 PDF 版面体检上线，R2–R4 挂接卡点速查。",
+      summary: "03-review 新增四类审查意见落点分流表、改后读者视角可读性复核与现有记录硬约束恢复，定稿总检新增版面可读性核查；新增只读 check_pdf_layout.py 10 秒诊断摘要篇幅、真实渲染字号、缩放与长括号（扫描件/缺依赖诚实报 unknown）；R2–R4 科研工位同步直连卡点速查与导出配置核查。",
+      url: "https://github.com/TuTStudio/Tuiqiao/releases/tag/v1.8.0"
+    },
+    {
+      date: "2026-12-20",
+      repo: "ExperienceHub",
+      version: "v1.15.0",
+      title: "全库一页总目录 CATALOG.md 自动生成，补齐顶会论文前期版面预算。",
+      summary: "新增标准库脚本 build_catalog.py 自动生成并校验 91 篇方法页一页总目录 CATALOG.md（18.7 KB，一次读取扫全零漂移）；在 5 篇论文与绘图核心经验融入前期四条版面预算（双栏摘要左栏控词、主表与附录提前分桶、跨栏图保满宽压纵高、避用整体缩表）与终审量化体检及微瑕冻结收口。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.15.0"
+    },
     {
       date: "2026-12-19",
       repo: "ExperienceHub",
