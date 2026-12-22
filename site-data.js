@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.18.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.19.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.10.1", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-22",
+      repo: "ExperienceHub",
+      version: "v1.19.0",
+      title: "AI 代理多轮会话拆页、权限三原则、先锁后抽与统一审阅交互上线。",
+      summary: "拆出独立后端页「AI 代理托管与会话状态」，沉淀宿主机代理锁参、工作区内只读挂载及多轮纯对话分叉与单调草稿回退；补齐多用户共享存储编译期分权只读索引、POSIX/NFS 精细只读边界、权限建模三原则、只追加 K 折先锁后抽隔离复现与共享队列三态分流；前端同步落地常态/冲突/历史统一左右对照、对话流左右归属零跳动悬停显隐与严格 CSP 微步长拖拉分栏。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.19.0"
+    },
     {
       date: "2026-12-22",
       repo: "ExperienceHub",
