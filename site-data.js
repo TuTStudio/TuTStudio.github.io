@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.17.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.18.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.10.1", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-22",
+      repo: "ExperienceHub",
+      version: "v1.18.0",
+      title: "第三方 OAuth 与托管沙箱、整篇同页审阅、全栈加速与冷盘集群预热上线。",
+      summary: "沉淀第三方登录与通知的身份来源分级、60 秒单次同源接力及反向代理空体 POST 415 根治方案；补齐服务端托管 CLI 无网沙箱与双轨模型全文白名单/UTF-8 截断护栏；落地多章整篇汇总与同画布零位移审阅、全栈缓存与批量管道及小团队默认审批权；新增冷共享盘大归档 16M 预热与 0-GPU 懒加载方案，实测冷盘解包提速约 15 倍。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.18.0"
+    },
     {
       date: "2026-12-22",
       repo: "ExperienceHub",
