@@ -8,7 +8,7 @@ window.TUTSTUDIO_DATA = {
     headlineLine1: "把团队的科研体系，",
     headlineLine2: "直接装进你的 AI。",
     subtitle: "科研写作、科研绘图、学术汇报——三大能力开口就能用。",
-    updatedAt: "2026-12-20",
+    updatedAt: "2026-12-22",
     syncPrompt: "帮我同步团队更新",
     setupPrompt: "帮我完成首次配置",
     scaffoldPrompt: "我要开新课题，按团队科研脚手架帮我规划目录",
@@ -16,9 +16,9 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.16.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.17.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
-    { name: "AgentProfile", version: "v2.10.0", role: "自动调度" },
+    { name: "AgentProfile", version: "v2.10.1", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
     { name: "PPTLab", version: "v1.0.0", role: "学术汇报" }
   ],
@@ -232,6 +232,22 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-22",
+      repo: "ExperienceHub",
+      version: "v1.17.0",
+      title: "1–3 页直出生图速报、全库 A/B/C 解耦瘦身与只读周期体检上线。",
+      summary: "新增轻量直出生图速报与跨栈阶段体检清单，补充科研红队三分处置与双向证伪边界；一页总目录支持高频检索词直达并覆盖 98 篇文档；拆解杂物抽屉、实验表格页与 40 KB 前端超大页（全库单页超 24 KiB 清零、旧锚点零丢失），并上线只读周期体检脚本 health_check.py 防止知识库熵增。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.17.0"
+    },
+    {
+      date: "2026-12-22",
+      repo: "AgentProfile",
+      version: "v2.10.1",
+      title: "academic-ppt 接入 1–3 页轻量直出生图速报分流入口。",
+      summary: "面向导师或团队快速对齐的 1–3 页汇报可直接分流至极简直出生图速报流程，无需另建重复 Skill，并明确与正式可编辑 PPTX 的交付边界。",
+      url: "https://github.com/TuTStudio/AgentProfile/releases/tag/v2.10.1"
+    },
     {
       date: "2026-12-20",
       repo: "AgentProfile",
