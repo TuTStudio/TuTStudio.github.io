@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.21.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.22.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.10.2", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-23",
+      repo: "ExperienceHub",
+      version: "v1.22.0",
+      title: "落地「熵减反平均」独立能力卡、主干引子与三重防遗忘检索，清零全库体检预警。",
+      summary: "在经验总结指南确立“高频留薄主干、低频成套抽卡、主干只留引子与总目录/主干引子/领域入口三重防遗忘”规范，并用单测锁死高频检索词；升级开发场景与独立能力入口，首批落地跨前后端「网页集成托管 AI 代理」能力卡与「发布流水线提速与快慢双轨」专项（部署母页瘦身 37%），连续帧缓存归位时序标注台，补齐 12 篇核心页检索词并实现全库 102 篇 0 断链、0 预警。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.22.0"
+    },
     {
       date: "2026-12-23",
       repo: "ExperienceHub",
