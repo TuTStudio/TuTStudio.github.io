@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.20.1", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.21.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.10.2", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-23",
+      repo: "ExperienceHub",
+      version: "v1.21.0",
+      title: "补齐无网沙箱受控联网、CSP 正交浮窗、单画布共写与 QUIC 隧道固定 http2 经验。",
+      summary: "托管无网沙箱支持先回环抓线、宿主机先剥后注规范云端检索、运行中关网 403、含联网历史/分叉禁自动直写与四重只读硬锁；前端严格 CSP 下用 4 张正交一维 CSS 变量表实现零内联样式二维浮窗，升级单画布原地修订流、AI 左翼+边缘悬停目录与单 @提及批注减法，并统一人手与 AI 写主干单锁；运维补充透明代理/Fake-IP 下出站 QUIC 隧道突发 1033 固定 protocol: http2 恢复做法。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.21.0"
+    },
     {
       date: "2026-12-23",
       repo: "AgentProfile",
