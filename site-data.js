@@ -8,7 +8,7 @@ window.TUTSTUDIO_DATA = {
     headlineLine1: "把团队的科研体系，",
     headlineLine2: "直接装进你的 AI。",
     subtitle: "科研写作、科研绘图、学术汇报——三大能力开口就能用。",
-    updatedAt: "2026-12-22",
+    updatedAt: "2026-12-23",
     syncPrompt: "帮我同步团队更新",
     setupPrompt: "帮我完成首次配置",
     scaffoldPrompt: "我要开新课题，按团队科研脚手架帮我规划目录",
@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.19.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.20.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.10.1", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-23",
+      repo: "ExperienceHub",
+      version: "v1.20.0",
+      title: "新增科研防偏体检清单（*体检清单.md 统一标识），补齐测量/终态/止损护栏。",
+      summary: "在“开工前自检”与“出事后反查”之间补齐跑动中的 4 节点 11 条纯通用行家检查单，支持项目“引用底表 + 按需补充专属项（不限行数）”；确立 *体检清单.md 统一命名并对齐开发域阶段体检清单；补齐抽样/裁剪子集代表性、不同终态拆分与未知/截断全分母上下界、正式汇报明细与差例、跨基准协议核对与口径三分类，以及前提失效即刻暂停盘点任务（正式比较改范围须研究者拍板），同时将研究推进与复盘.md 的 AI 协作节瘦身清预警。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.20.0"
+    },
     {
       date: "2026-12-22",
       repo: "ExperienceHub",
