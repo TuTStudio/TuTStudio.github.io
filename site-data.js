@@ -16,9 +16,9 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.20.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.20.1", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
-    { name: "AgentProfile", version: "v2.10.1", role: "自动调度" },
+    { name: "AgentProfile", version: "v2.10.2", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
     { name: "PPTLab", version: "v1.0.0", role: "学术汇报" }
   ],
@@ -232,6 +232,22 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-23",
+      repo: "AgentProfile",
+      version: "v2.10.2",
+      title: "科研与论文 Skill 接入逐条防偏体检触发规则。",
+      summary: "academic-research 在开跑/扩量/换考场/改接口前、正式出分前及前提失效时，academic-paper 在 P-Gate 1 蓝图锁定或整篇审故事前，都会主动按科研防偏体检清单 #1..#11 逐条核对并禁止按故事合并跳过，中途换基准或自改环境必重过 #1。",
+      url: "https://github.com/TuTStudio/AgentProfile/releases/tag/v2.10.2"
+    },
+    {
+      date: "2026-12-23",
+      repo: "ExperienceHub",
+      version: "v1.20.1",
+      title: "补齐科研防偏体检清单防跳项硬规与 7 处隐性漏口。",
+      summary: "强制要求按 #1..#11 逐条交硬凭据（禁止按故事合并跳过，漏答即红灯），将 #1 升级为公认公开基准 vs 自建变体核查且换考场/自改环境必重过，并补齐信号缺失与读出器过弱区分（#2）、脏改与预算对齐（#3）、基线强度与净救伤数（#5）、最乐观结果支撑力（#9）、模拟旧稿标识（#10）及保留历史独立否决原件（#11）。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.20.1"
+    },
     {
       date: "2026-12-23",
       repo: "ExperienceHub",
