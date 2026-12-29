@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.23.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.24.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.11.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-29",
+      repo: "ExperienceHub",
+      version: "v1.24.0",
+      title: "科研评测防误杀、退役脚手架 sandbox、零惯性红队与全库结构瘦身。",
+      summary: "补齐事前灰区自动补满、核心机制与边缘工程噪声双轨分账、同频随机/极简启发式负对照、跨尺度比例预算上限、通用底座优先与折内无偏线性探针，以及起草/红队零上下文会话隔离与开跑前轻量协议预审；退役科研脚手架常驻 sandbox/ 并确立多路并行探针零污染契约、单入口瘦身五步流、L1–L3 复审止损与长周期主线算力占比防漂移；同步补齐存量共享盘止血与备份三道闸门、论文伪代码与表格精度修补，抽离前端《严格 CSP 与渲染稳态》专项卡并给 12 篇核心页补齐检索词。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.24.0"
+    },
     {
       date: "2026-12-29",
       repo: "AgentProfile",
