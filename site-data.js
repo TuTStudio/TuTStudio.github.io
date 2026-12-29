@@ -8,7 +8,7 @@ window.TUTSTUDIO_DATA = {
     headlineLine1: "把团队的科研体系，",
     headlineLine2: "直接装进你的 AI。",
     subtitle: "科研写作、科研绘图、学术汇报——三大能力开口就能用。",
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-29",
     syncPrompt: "帮我同步团队更新",
     setupPrompt: "帮我完成首次配置",
     scaffoldPrompt: "我要开新课题，按团队科研脚手架帮我规划目录",
@@ -16,9 +16,9 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.22.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.23.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
-    { name: "AgentProfile", version: "v2.10.2", role: "自动调度" },
+    { name: "AgentProfile", version: "v2.11.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
     { name: "PPTLab", version: "v1.0.0", role: "学术汇报" }
   ],
@@ -232,6 +232,22 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-29",
+      repo: "AgentProfile",
+      version: "v2.11.0",
+      title: "接入 AI 科研自治边界自动触发，并修复中文文档路径断链漏检。",
+      summary: "常驻规则补 1 句科研动作薄引子、科研 Skill 新增第 6 条动作导向自治边界红线并同步四句坐标入口，防止老项目排查途中绕过科研门禁；同时修复 check_doc_links.py 在 Git 默认路径转义下漏扫中文文件名的隐患并补齐回归单测。",
+      url: "https://github.com/TuTStudio/AgentProfile/releases/tag/v2.11.0"
+    },
+    {
+      date: "2026-12-29",
+      repo: "ExperienceHub",
+      version: "v1.23.0",
+      title: "上线 AI 科研三区自治边界、6 类动作检查点、人机深度对齐与双向社区选考场门禁。",
+      summary: "新增《AI 科研人机协作与深度对齐》（跨学科通用）：按拟执行动作划分绿/黄/红三区（黄灯查证未越界自动转绿、红灯局部暂停且静默不代批准），用 6 类检查点串联全部科研权威页，总结研究者五项判断、五类追问与 AI 对齐四原则并迁入四句坐标与多代理互审；原《研究推进与复盘》瘦身且 16/16 历史锚点零丢失；同步补齐双向社区考场对齐门禁防止误入零同行孤岛。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.23.0"
+    },
     {
       date: "2026-12-23",
       repo: "ExperienceHub",
