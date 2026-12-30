@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.25.1", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.26.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.11.1", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-30",
+      repo: "ExperienceHub",
+      version: "v1.26.0",
+      title: "脚手架内置项目体量软预警哨兵，瘦身五步流补齐防静默漂移护栏。",
+      summary: "科研工程脚手架新增纯标准库 tests/test_repo_hygiene.py 与 AGENTS.md 基线约定：硬红线拦截复现 sandbox/ 与产物区混入源码，软预警 [SLIM-ADVISORY] 在超预算、平行变体堆积或时间+净增越线时于日常测试中自动提醒（不阻断实验）并接通 CP-2/CP-6 检查点；安全瘦身五步流补齐诚实行数下限、SHA 自锁链整套冷封存、软链重绑与物理脱钩、次级诊断路径四项静默漂移复核及大小写不敏感路径双防。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.26.0"
+    },
     {
       date: "2026-12-30",
       repo: "AgentProfile",
