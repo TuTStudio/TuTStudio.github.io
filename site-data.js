@@ -8,7 +8,7 @@ window.TUTSTUDIO_DATA = {
     headlineLine1: "把团队的科研体系，",
     headlineLine2: "直接装进你的 AI。",
     subtitle: "科研写作、科研绘图、学术汇报——三大能力开口就能用。",
-    updatedAt: "2026-12-29",
+    updatedAt: "2026-12-30",
     syncPrompt: "帮我同步团队更新",
     setupPrompt: "帮我完成首次配置",
     scaffoldPrompt: "我要开新课题，按团队科研脚手架帮我规划目录",
@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.24.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.25.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.11.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-30",
+      repo: "ExperienceHub",
+      version: "v1.25.0",
+      title: "科研原生证据警戒线、基线保真与双模式红队防过度防御、论文去 AI 味五类科学保真。",
+      summary: "确立跨项目“六条原则 + 立项 5 分钟对齐 + 推进全程双问警戒线”（底层原件呈现没、人眼看清没），以原生三层复核页与观察/对比/因果分离替代跨项目翻译大接口；补齐主表基线保真红线（禁向原版基线移植本方核心组件、禁拼验证集缝合怪）及强推理代理“构想放开 + 审查证人（非硬错默认举证倒置拒绝）”双模式分权；论文审阅增补润色前文体计量诊断与润色后五类科学保真退化核查。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.25.0"
+    },
     {
       date: "2026-12-29",
       repo: "ExperienceHub",
