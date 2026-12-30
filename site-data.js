@@ -8,7 +8,7 @@ window.TUTSTUDIO_DATA = {
     headlineLine1: "把团队的科研体系，",
     headlineLine2: "直接装进你的 AI。",
     subtitle: "科研写作、科研绘图、学术汇报——三大能力开口就能用。",
-    updatedAt: "2026-12-30",
+    updatedAt: "2026-12-31",
     syncPrompt: "帮我同步团队更新",
     setupPrompt: "帮我完成首次配置",
     scaffoldPrompt: "我要开新课题，按团队科研脚手架帮我规划目录",
@@ -16,9 +16,9 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.26.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.27.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
-    { name: "AgentProfile", version: "v2.11.1", role: "自动调度" },
+    { name: "AgentProfile", version: "v2.12.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
     { name: "PPTLab", version: "v1.0.0", role: "学术汇报" }
   ],
@@ -232,6 +232,22 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-31",
+      repo: "ExperienceHub",
+      version: "v1.27.0",
+      title: "按高频底座与专项任务卡严格分层，补齐跨端交付、决策权审计与多类工程排障清单。",
+      summary: "高频通用底座仅补两条极薄底线（跨端四段验收链与“客户端待验”口径；逐参数核对决策权归属并严分离线修分与闭环重跑）。具体检查全部下沉到对应 L2 卡片：大模型/Agent 补单回合口头答应与决策核查、工具能力/生效说明/消费三层归因、按“下一步决策”瘦身上下文；机器人与仿真补规划失败三态拆分、首分歧定位与避障偏好可见性核查；数据与算力管线补扩窗足迹重查、来源弱基线、主控会话与后台重试分查及换端点禁原地续跑。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.27.0"
+    },
+    {
+      date: "2026-12-31",
+      repo: "AgentProfile",
+      version: "v2.12.0",
+      title: "经验回流 Skill 加装 L1–L4 反平均分层闸门，防止低频细则挤占高频通用底座。",
+      summary: "在 experience-pr 中新增 L1 高频通用底座、L2 专项或任务工程卡、L3 独立能力卡或孵化区与 L4 个人层四层落点判据，并在【经验回流建议】卡片新增“目标层级”必填项；收紧原有归并条款，要求只有同层同类判断才直接融入原段，低频与单项目细节一律下沉，保持高频主干薄而稳。",
+      url: "https://github.com/TuTStudio/AgentProfile/releases/tag/v2.12.0"
+    },
     {
       date: "2026-12-30",
       repo: "ExperienceHub",
