@@ -16,9 +16,9 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.25.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.25.1", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
-    { name: "AgentProfile", version: "v2.11.0", role: "自动调度" },
+    { name: "AgentProfile", version: "v2.11.1", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
     { name: "PPTLab", version: "v1.0.0", role: "学术汇报" }
   ],
@@ -232,6 +232,22 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2026-12-30",
+      repo: "AgentProfile",
+      version: "v2.11.1",
+      title: "经验回流 Skill 增补“出卡前存量四查”，防止新旧打架与旧词残留。",
+      summary: "在 experience-pr 出建议卡前增加跨仓与规则层的存量四查（直接冲突、重复可合并、边界模糊与旧词残留、过期可退役），增配“存量排查”固定栏位与防范围膨胀红线，并在改完后用旧词回搜清零。",
+      url: "https://github.com/TuTStudio/AgentProfile/releases/tag/v2.11.1"
+    },
+    {
+      date: "2026-12-30",
+      repo: "ExperienceHub",
+      version: "v1.25.1",
+      title: "原生证据复核页升级“四步叙事主线 + 翻页一屏一幕”，经验指南同步补齐存量四查。",
+      summary: "清理原生证据契约中旧版“竖排结论先行”写法，确立按“考场→输入输出→代表真题逐帧回放与全集→结论与卡点”翻页式一屏一幕展开（支持键盘翻页、后台三桶选样不硬挂审计墙），划清全局驾驶舱与单轮复核页分工，并在经验总结指南第 03 步同步对齐存量四查。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.25.1"
+    },
     {
       date: "2026-12-30",
       repo: "ExperienceHub",
