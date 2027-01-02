@@ -8,7 +8,7 @@ window.TUTSTUDIO_DATA = {
     headlineLine1: "把团队的科研体系，",
     headlineLine2: "直接装进你的 AI。",
     subtitle: "科研写作、科研绘图、学术汇报——三大能力开口就能用。",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-02",
     syncPrompt: "帮我同步团队更新",
     setupPrompt: "帮我完成首次配置",
     scaffoldPrompt: "我要开新课题，按团队科研脚手架帮我规划目录",
@@ -16,7 +16,7 @@ window.TUTSTUDIO_DATA = {
   },
 
   repoVersions: [
-    { name: "ExperienceHub", version: "v1.27.0", role: "经验大脑" },
+    { name: "ExperienceHub", version: "v1.28.0", role: "经验大脑" },
     { name: "Tuiqiao", version: "v1.9.0", role: "科研与写作" },
     { name: "AgentProfile", version: "v2.12.0", role: "自动调度" },
     { name: "PaperFigure", version: "v2.0.0", role: "科研绘图" },
@@ -232,6 +232,14 @@ window.TUTSTUDIO_DATA = {
   },
 
   releases: [
+    {
+      date: "2027-01-02",
+      repo: "ExperienceHub",
+      version: "v1.28.0",
+      title: "补齐过程伪影剥离、去比喻公式化简、硬补丁升维与讨论期逐层慢对齐。",
+      summary: "在《研究问题与调研》与《科研防偏体检清单》#1 新增“可消除检验”与“洁净测试床先于算法立论”，把改规范采集或工程配置就能消掉的偏差从科学动机中剥离，禁止在人为抽步切片或物理不可达红线上倒推算法；在《理论与对照》补实“去比喻同符号极限化简”与“硬补丁升维检验”（优先转为公开状态输入与官方裁判结算的合法动作）；在《AI 科研人机协作与深度对齐》融入讨论期逐层慢对齐与“待核实/待校准”留白，并在科研思路速查表补齐直达入口。",
+      url: "https://github.com/TuTStudio/ExperienceHub/releases/tag/v1.28.0"
+    },
     {
       date: "2026-12-31",
       repo: "ExperienceHub",
